@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ko" data-wide>
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>가성비 링크 모음</title>
+<title>꿀템 링크모음 · 번호로 찾기</title>
 <style>
   :root {
     --bg: #f6f4ef;
@@ -14,6 +14,7 @@
     --pill: #f1eee7;
     --accent: #1b1d22;
     --accent-ink: #ffffff;
+    --red: #e2333f;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
@@ -23,20 +24,11 @@
     font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     overflow-x: hidden;
   }
-  .marquee-bar {
-    position: sticky; top: 0; z-index: 30;
+  .notice {
     background: #141518; color: #f6f4ef;
-    font-size: 11.5px; line-height: 1;
-    padding: 9px 0; overflow: hidden; white-space: nowrap;
-  }
-  .marquee-track {
-    display: inline-block;
-    padding-left: 100%;
-    animation: scroll-left 22s linear infinite;
-  }
-  @keyframes scroll-left {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-100%); }
+    font-size: 11px; line-height: 1.45;
+    padding: 8px 14px; text-align: center;
+    word-break: keep-all;
   }
   .wrap {
     max-width: 540px;
@@ -91,11 +83,11 @@
     text-decoration: none;
     border: 1px solid var(--line);
   }
-  .social-pill:active { transform: scale(0.97); }
   .search-sticky {
-    position: sticky; top: 29px; z-index: 20;
+    position: sticky; top: 0; z-index: 20;
     background: linear-gradient(180deg, var(--bg) 78%, rgba(246,244,239,0));
     padding: 12px 0 8px;
+    margin: 0 -2px;
   }
   .search-box {
     display: flex; align-items: center; gap: 8px;
@@ -119,7 +111,7 @@
     cursor: pointer; padding: 0;
   }
   .chips {
-    display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 8px;
+    display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 10px;
     scrollbar-width: none;
   }
   .chips::-webkit-scrollbar { display: none; }
@@ -138,28 +130,74 @@
     background: var(--accent); color: var(--accent-ink); border-color: var(--accent);
   }
   .chip.active .cnt { color: #cfd3dc; }
-  .section-head {
-    text-align: center;
-    margin: 8px 0 12px;
+
+  .picks { margin: 4px 0 16px; }
+  .picks-title {
+    display: flex; align-items: center; gap: 6px;
+    margin: 4px 2px 8px; font-size: 15px; font-weight: 800; letter-spacing: -0.2px;
   }
-  .section-head h2 {
-    margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.2px;
+  .picks-title span { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+  .pick-list { display: flex; flex-direction: column; gap: 8px; }
+  .pick-card {
+    display: flex; align-items: stretch; gap: 12px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 10px;
+    text-decoration: none; color: inherit;
+    box-shadow: 0 2px 10px rgba(0,0,0,.05);
+    transition: transform .08s ease;
   }
-  .section-head p {
-    margin: 4px 0 0; font-size: 12px; color: var(--muted);
+  .pick-card:active { transform: scale(0.985); }
+  .pick-thumb {
+    position: relative;
+    flex: 0 0 96px; width: 96px; height: 96px;
+    border-radius: 12px; overflow: hidden; background: #fff;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--line);
   }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
+  .pick-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .pick-no {
+    position: absolute; top: 4px; left: 4px; z-index: 2;
+    background: var(--red); color: #fff;
+    font-size: 10.5px; font-weight: 800; line-height: 1;
+    padding: 4px 6px; border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0,0,0,.25);
   }
+  .pick-body { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+  .pick-title {
+    font-size: 14.5px; font-weight: 800; line-height: 1.3; letter-spacing: -0.2px;
+    word-break: keep-all;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .pick-meta {
+    font-size: 13px; font-weight: 800; color: var(--red); margin-top: 4px;
+  }
+  .pick-sub {
+    font-size: 11.5px; color: var(--muted); margin-top: 3px; line-height: 1.3;
+    display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden;
+  }
+
+  .badges { display: flex; flex-wrap: wrap; gap: 3px; margin-bottom: 4px; }
+  .badge {
+    display: inline-block;
+    font-size: 9.5px; font-weight: 700; line-height: 1.1;
+    padding: 3px 5px; border-radius: 6px;
+    white-space: nowrap;
+  }
+  .badge-cat { background: var(--pill); color: #4a4e59; border: 1px solid var(--line); }
+  .badge-price { background: #ffe9ea; color: var(--red); }
+
+  .section-head { text-align: center; margin: 10px 0 12px; }
+  .section-head h2 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.2px; }
+  .section-head p { margin: 4px 0 0; font-size: 12px; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .card {
     display: flex; flex-direction: column;
     background: var(--card);
     border-radius: 14px;
     padding: 8px 7px 10px;
-    text-decoration: none;
-    color: inherit;
+    text-decoration: none; color: inherit;
     border: 1px solid var(--line);
     box-shadow: 0 1px 4px rgba(0,0,0,.03);
     transition: transform .08s ease;
@@ -169,39 +207,27 @@
   .card.hidden { display: none; }
   .img-wrap {
     width: 100%; aspect-ratio: 1 / 1;
-    border-radius: 10px;
-    overflow: hidden;
-    background: #ffffff;
+    border-radius: 10px; overflow: hidden; background: #fff;
     display: flex; align-items: center; justify-content: center;
     margin-bottom: 7px;
   }
-  .img-wrap img {
-    width: 100%; height: 100%; object-fit: contain; display: block;
-  }
+  .img-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; }
   .card-title {
     font-size: 12px; font-weight: 800; line-height: 1.32;
     letter-spacing: -0.2px;
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
     overflow: hidden;
-    text-align: center;
-    word-break: keep-all;
+    text-align: center; word-break: keep-all;
     margin-bottom: 4px;
   }
   .card-sub {
     font-size: 10.5px; color: var(--muted); line-height: 1.25;
     text-align: center;
     display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical;
-    overflow: hidden;
-    margin-top: auto;
+    overflow: hidden; margin-top: auto;
   }
-  .empty {
-    display: none; text-align: center; padding: 36px 12px;
-    color: var(--muted); font-size: 13.5px;
-  }
-  .footer {
-    text-align: center; margin-top: 22px; font-size: 11px; color: var(--muted);
-    line-height: 1.5;
-  }
+  .empty { display: none; text-align: center; padding: 36px 12px; color: var(--muted); font-size: 13.5px; }
+  .footer { text-align: center; margin-top: 22px; font-size: 11px; color: var(--muted); line-height: 1.5; }
   @media (min-width: 720px) {
     .grid { gap: 10px; }
     .card-title { font-size: 13px; }
@@ -210,9 +236,7 @@
 </style>
 </head>
 <body>
-  <div class="marquee-bar" aria-label="대가성 문구">
-    <div class="marquee-track">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. &nbsp;&nbsp;&nbsp;&nbsp; 가격은 직접 검색과 같아요. &nbsp;&nbsp;&nbsp;&nbsp; 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
-  </div>
+  <div class="notice" aria-label="대가성 문구">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격은 직접 검색과 같아요.</div>
   <div class="wrap">
     <section class="hero">
       <div class="hero-banner">가성비 링크 모음</div>
@@ -230,93 +254,110 @@
     <div class="search-sticky">
       <div class="search-box">
         <span aria-hidden="true" style="font-size:15px;opacity:.6">🔍</span>
-        <input id="q" type="search" placeholder="상품명 or 상품 번호 검색하기 (예: 66, 에어태그)" autocomplete="off">
+        <input id="q" type="search" placeholder="상품명 or 상품 번호 검색하기 (예: 68, 에어팟)" autocomplete="off">
         <button id="clearBtn" class="clear-btn" type="button" aria-label="지우기">×</button>
       </div>
     </div>
 
-    <div class="chips" id="chips"><button class="chip active" data-cat="all">전체 <span class="cnt">68</span></button><button class="chip" data-cat="it">IT·가젯 <span class="cnt">4</span></button><button class="chip" data-cat="car">자동차 <span class="cnt">6</span></button><button class="chip" data-cat="tools">공구 <span class="cnt">4</span></button><button class="chip" data-cat="organize">정리·수납 <span class="cnt">4</span></button><button class="chip" data-cat="winter">겨울템 <span class="cnt">3</span></button><button class="chip" data-cat="snack">간식·식품 <span class="cnt">8</span></button><button class="chip" data-cat="digital">디지털·애플 <span class="cnt">30</span></button><button class="chip" data-cat="living">생활·욕실 <span class="cnt">9</span></button></div>
+    <div class="chips" id="chips">
+        <button class="chip active" data-cat="all">전체 <span class="cnt">68</span></button>
+        <button class="chip" data-cat="apple">애플·디지털 <span class="cnt">18</span></button>
+        <button class="chip" data-cat="monitor">모니터·PC <span class="cnt">15</span></button>
+        <button class="chip" data-cat="living">생활용품 <span class="cnt">10</span></button>
+        <button class="chip" data-cat="food">식품 <span class="cnt">8</span></button>
+        <button class="chip" data-cat="beauty">뷰티·건강 <span class="cnt">4</span></button>
+        <button class="chip" data-cat="cartool">자동차·공구 <span class="cnt">10</span></button>
+        <button class="chip" data-cat="winter">겨울용품 <span class="cnt">3</span></button>
+    </div>
+
+    <section class="picks" id="picks">
+      <div class="picks-title">🔥 오늘의 픽 <span>지금 많이 찾는 3개</span></div>
+      <div class="pick-list">
+      <a class="pick-card" href="https://link.coupang.com/a/jXtpl0WK5c" target="_blank" rel="noopener noreferrer" data-num="68" data-q="68 애플 에어팟 프로 3 usb-c 화이트 apple 2025 에어팟 프로 3 usb-c 블루투스 이어폰, mfhp4kh/a, 화이트 화이트 · mfhp4kh/a · 심박 센서 · ip57 · usb-c · 후기 26,234건 309,000원 애플·디지털"><div class="pick-thumb"><span class="pick-no">#68</span><img src="thumbs/p68.jpg" alt="애플 에어팟 프로 3 USB-C 화이트" loading="lazy"></div><div class="pick-body"><div class="badges"><span class="badge badge-cat">애플·디지털</span></div><div class="pick-title">애플 에어팟 프로 3 USB-C 화이트</div><div class="pick-meta">309,000원 · 로켓배송</div><div class="pick-sub">소음 확 줄인 노캔, 최대 24시간 배터리</div></div></a>
+      <a class="pick-card" href="https://link.coupang.com/a/jHZCxp2kTs" target="_blank" rel="noopener noreferrer" data-num="31" data-q="31 비페스타 클렌징티슈 46매 비페스타 클렌징티슈 세럼 모이스트 46매입, 1개 세럼 모이스트 46매 · 10매당 1,941원 · 캡형 8,930원 뷰티·건강"><div class="pick-thumb"><span class="pick-no">#31</span><img src="thumbs/p31.jpg" alt="비페스타 클렌징티슈 46매" loading="lazy"></div><div class="pick-body"><div class="badges"><span class="badge badge-cat">뷰티·건강</span><span class="badge badge-price">10매당 1,941원</span></div><div class="pick-title">비페스타 클렌징티슈 46매</div><div class="pick-meta">8,930원 · 로켓배송</div><div class="pick-sub">세럼 모이스트 46매</div></div></a>
+      <a class="pick-card" href="https://link.coupang.com/a/jBDR6V6dye" target="_blank" rel="noopener noreferrer" data-num="16" data-q="16 하루온 군인핫팩 160g 30개 하루온 군인핫팩 포켓용 대용량 핫팩 160g, 30개 개당 422원 · 최대 20시간 · 최고 70°c 12,660원 겨울용품"><div class="pick-thumb"><span class="pick-no">#16</span><img src="thumbs/p16.jpg" alt="하루온 군인핫팩 160g 30개" loading="lazy"></div><div class="pick-body"><div class="badges"><span class="badge badge-cat">겨울용품</span><span class="badge badge-price">개당 422원</span></div><div class="pick-title">하루온 군인핫팩 160g 30개</div><div class="pick-meta">12,660원 · 로켓배송</div><div class="pick-sub">개당 422원</div></div></a>
+      </div>
+    </section>
 
     <div class="section-head">
       <h2>영상 속 가성비 템 (<span id="countShown">68</span>)</h2>
-      <p>번호는 게시물 설명의 ‘프로필 링크 N번’이에요</p>
+      <p>번호는 게시물의 ‘프로필 링크 #N’과 같아요</p>
     </div>
 
     <div class="grid" id="grid">
-      <a class="card" href="https://link.coupang.com/a/jXtpl0WK5c" target="_blank" rel="noopener noreferrer" data-cat="digital" data-num="68" data-q="68 애플 에어팟 프로 3 usb-c 화이트 apple 2025 에어팟 프로 3 usb-c 블루투스 이어폰, mfhp4kh/a, 화이트 화이트 · mfhp4kh/a · 심박 센서 · ip57 · usb-c · 후기 26,234건 309,000원"><div class="img-wrap"><img src="thumbs/p68.jpg" alt="애플 에어팟 프로 3 USB-C 화이트" loading="lazy"></div><div class="card-title">68. 애플 에어팟 프로 3 USB-C 화이트</div><div class="card-sub">소음 확 줄인 노캔, 최대 24시간 배터리</div></a>
-      <a class="card" href="https://link.coupang.com/a/jXrz5CE5pk" target="_blank" rel="noopener noreferrer" data-cat="digital" data-num="67" data-q="67 애플 맥북 에어 13 m5 16gb 512gb 스타라이트 apple 맥북 에어 13 m5칩, 스타라이트, m5 10코어, 8코어 gpu, 16gb, 512gb, 30w usb-c, 한글 (mdha4kh/a) 스타라이트 · 16gb · 512gb · 1.23kg · 최대 18시간 배터리 · 후기 1,244건 1,996,850원"><div class="img-wrap"><img src="thumbs/p67.jpg" alt="애플 맥북 에어 13 M5 16GB 512GB 스타라이트" loading="lazy"></div><div class="card-title">67. 애플 맥북 에어 13 M5 16GB 512GB 스타라이트</div><div class="card-sub">1.23kg 무소음, 최대 18시간 배터리</div></a>
-      <a class="card" href="https://link.coupang.com/a/jW2ckna6y4" target="_blank" rel="noopener noreferrer" data-cat="digital" data-num="66" data-q="66 애플 정품 애플워치 알파인 루프 49mm apple 정품 애플워치 알파인 루프, 다크 올리브 / 내추럴 티타늄, 49mm, medium, 1개 다크 올리브 / 내추럴 티타늄 · 49mm · medium · 밴드 단품(워치 본체 미포함) · 44·45·46·49mm 호환 · 후기 709건 116,000원"><div class="img-wrap"><img src="thumbs/p66.jpg" alt="애플 정품 애플워치 알파인 루프 49mm" loading="lazy"></div><div class="card-title">66. 애플 정품 애플워치 알파인 루프 49mm</div><div class="card-sub">튼튼한 직조·티타늄 후크 밴드</div></a>
-      <a class="card" href="https://link.coupang.com/a/jWCFDVlmHA" target="_blank" rel="noopener noreferrer" data-cat="digital" data-num="65" data-q="65 애플 에어태그 2세대 4개 apple 에어태그 2세대, 4개 4개팩 · 개당 약 37,428원 · 후기 2,050건 149,710원"><div class="img-wrap"><img src="thumbs/p65.jpg" alt="애플 에어태그 2세대 4개" loading="lazy"></div><div class="card-title">65. 애플 에어태그 2세대 4개</div><div class="card-sub">잃어버리기 전에 위치 바로 확인</div></a>
-      <a class="card" href="https://link.coupang.com/a/jVCD3XfArY" target="_blank" rel="noopener noreferrer" data-cat="digital" data-num="64" data-q="64 애플 정품 스포츠 밴드 46mm apple 정품 애플워치 스포츠 밴드, 블랙, 46mm, m/l, 1개 블랙 · 46mm · m/l · 밴드 단품(워치 본체 미포함) · 후기 2,608건 60,000원"><div class="img-wrap"><img src="thumbs/p64.jpg" alt="애플 정품 스포츠 밴드 46mm" loading="lazy"></div><div class="card-title">64. 애플 정품 스포츠 밴드 46mm</div><div class="card-sub">부드럽고 가벼운 정품 실리콘 밴드</div></a>
-      <a class="card" href="https://link.coupang.com/a/jVwg9aXOy4" target="_blank" rel="noopener noreferrer" data-cat="digital" data-num="63" data-q="63 애플워치 se3 40mm gps apple 2026 애플워치 se3 알루미늄 케이스, 스타라이트, 40mm, gps, 샌드, s/m 상시표시형 디스플레이 · 50m 방수 · 최대 18시간 배터리 · usb-c 충전 · 후기 1,612건 317,800원"><div class="img-wrap"><img src="thumbs/p63.jpg" alt="애플워치 SE3 40mm GPS" loading="lazy"></div><div class="card-title">63. 애플워치 SE3 40mm GPS</div><div class="card-sub">건강·알림 체크 가볍게 시작해요</div></a>
-      <a class="card" href="https://link.coupang.com/a/jVmtv9v8pM" target="_blank" rel="noopener noreferrer" data-cat="digital" data-num="62" data-q="62 애플 정품 20w usb-c 어댑터 apple 정품 전원 어댑터 20w usb c, 화이트, 1개 정품 20w usb-c pd · 한국형 2구 플러그 · 화이트 · 후기 89,032건 20,920원"><div class="img-wrap"><img src="thumbs/p62.jpg" alt="애플 정품 20W USB-C 어댑터" loading="lazy"></div><div class="card-title">62. 애플 정품 20W USB-C 어댑터</div><div class="card-sub">정품 20W로 안정적인 고속 충전</div></a>
-      <a class="card" href="https://link.coupang.com/a/jUWRr2eCWq" target="_blank" rel="noopener noreferrer" data-cat="digital" data-num="61" data-q="61 애플 iphone 17e 자급제 256gb apple iphone 17e 자급제, 소프트 핑크, 256gb a19 칩 · 256gb · 170g · 6.1인치 · 최대 26시간 배터리 · qi2 맥세이프 15w · 후기 1,512건 1,092,500원"><div class="img-wrap"><img src="thumbs/p61.jpg" alt="애플 iPhone 17e 자급제 256GB" loading="lazy"></div><div class="card-title">61. 애플 iPhone 17e 자급제 256GB</div><div class="card-sub">가볍고 깔끔한 자급제 아이폰</div></a>
-      <a class="card" href="https://link.coupang.com/a/jTHx5ZAVKm" target="_blank" rel="noopener noreferrer" data-cat="digital" data-num="60" data-q="60 애플 에어팟 5 anc apple 2026 에어팟 5 액티브 노이즈 캔슬링 블루투스 이어폰, mkfw4kh/a, 화이트 오픈형 anc · h2 칩 · ip57 · anc 최대 4시간(케이스 포함 20시간) · 후기 3,822건 188,520원"><div class="img-wrap"><img src="thumbs/p60.jpg" alt="애플 에어팟 5 ANC" loading="lazy"></div><div class="card-title">60. 애플 에어팟 5 ANC</div><div class="card-sub">노이즈 캔슬링으로 조용한 몰입</div></a>
-      <a class="card" href="https://link.coupang.com/a/jTiUhWePW8" target="_blank" rel="noopener noreferrer" data-cat="digital" data-num="59" data-q="59 애플 usb-c earpods 이어폰 apple usb-c 커넥터 earpods, myqy3zp/a, 화이트 usb-c 유선 · 오픈형 · 내장 마이크 · 리모컨 · 후기 22,236건 · 평점 4.8 27,440원"><div class="img-wrap"><img src="thumbs/p59.jpg" alt="애플 USB-C EarPods 이어폰" loading="lazy"></div><div class="card-title">59. 애플 USB-C EarPods 이어폰</div><div class="card-sub">끊김·충전 걱정 없는 유선 이어폰</div></a>
-      <a class="card" href="https://link.coupang.com/a/jSr7vxSOOa" target="_blank" rel="noopener noreferrer" data-cat="digital" data-num="58" data-q="58 애플 아이패드 a16 128gb 핑크 apple 2025 아이패드 (a16 모델), 핑크, 128gb, wi-fi a16 칩 · 128gb · 27.6cm liquid retina · 477g · 7mm · 20w usb-c 어댑터 동봉 · touch id · 후기 9,785건 681,900원"><div class="img-wrap"><img src="thumbs/p58.jpg" alt="애플 아이패드 A16 128GB 핑크" loading="lazy"></div><div class="card-title">58. 애플 아이패드 A16 128GB 핑크</div><div class="card-sub">필기·영상용 가성비 아이패드</div></a>
-      <a class="card" href="https://link.coupang.com/a/jQonF1URPM" target="_blank" rel="noopener noreferrer" data-cat="digital" data-num="57" data-q="57 tcl 25g64 25인치 300hz 미니led tcl fhd qd mini led 게임 모니터, 62cm, 25g64 25인치 fhd · qd mini led · 300hz · hdr600 · dci-p3 97% · hdmi 2.1 · 리뷰 1,125건 239,000원"><div class="img-wrap"><img src="thumbs/p57.jpg" alt="TCL 25G64 25인치 300Hz 미니LED" loading="lazy"></div><div class="card-title">57. TCL 25G64 25인치 300Hz 미니LED</div><div class="card-sub">300Hz 미니LED 선명한 게이밍 화면</div></a>
-      <a class="card" href="https://link.coupang.com/a/jP88ScS7t6" target="_blank" rel="noopener noreferrer" data-cat="snack" data-num="56" data-q="56 농심 신라면 120g 10개 농심 신라면 120g, 10개 매운맛 국물라면 · 5개입×2봉(120g×10) · 물 550ml·4분 30초 · 개당 747원 · 100g당 623원 · 상품평 1,055,589건 7,470원"><div class="img-wrap"><img src="thumbs/p56.jpg" alt="농심 신라면 120g 10개" loading="lazy"></div><div class="card-title">56. 농심 신라면 120g 10개</div><div class="card-sub">쟁여두기 좋은 기본 얼큰 라면</div></a>
-      <a class="card" href="https://link.coupang.com/a/jP7TLplZsG" target="_blank" rel="noopener noreferrer" data-cat="living" data-num="55" data-q="55 아브카 노워시 트리트먼트 헤어팩 화이트머스크 200ml 아브카 노워시 트리트먼트 헤어팩 화이트머스크, 200ml, 1개 노워시 트리트먼트 · 화이트머스크 향 · 200ml · 씻어내지 않고 드라이만 · 100ml당 3,450원 · 리뷰 3,258건 · 평점 4.5 6,900원"><div class="img-wrap"><img src="thumbs/p55.jpg" alt="아브카 노워시 트리트먼트 헤어팩 화이트머스크 200ml" loading="lazy"></div><div class="card-title">55. 아브카 노워시 트리트먼트 헤어팩 화이트머스크 200ml</div><div class="card-sub">씻어내지 않고 칙칙 뿌리는 헤어팩</div></a>
-      <a class="card" href="https://link.coupang.com/a/jPYzaPVVqm" target="_blank" rel="noopener noreferrer" data-cat="digital" data-num="54" data-q="54 필립스 27m2n3500pf 27인치 qhd 260hz 필립스 qhd 에브니아 260 fast ips 프리싱크 ai hdr 게이밍 무결점 모니터, 68.5cm, 27m2n3500pf 27인치 qhd · fast ips · 260hz · 0.3ms(mprt) · hdr10 · srgb 120% · dci-p3 95% · g-sync 호환 · 리뷰 105건 246,000원"><div class="img-wrap"><img src="thumbs/p54.jpg" alt="필립스 27M2N3500PF 27인치 QHD 260Hz" loading="lazy"></div><div class="card-title">54. 필립스 27M2N3500PF 27인치 QHD 260Hz</div><div class="card-sub">QHD 260Hz 부드러운 작업·게임 화면</div></a>
-      <a class="card" href="https://link.coupang.com/a/jO8WLrdoI0" target="_blank" rel="noopener noreferrer" data-cat="digital" data-num="53" data-q="53 한성 tfg30f20w 30인치 울트라와이드 200hz 한성컴퓨터 wfhd 울트라 와이드 200hz 게이밍 모니터, 74.9cm, tfg30f20w(무결점) 30인치 21:9 · wfhd 2560×1080 · va 1500r · 200hz · 1ms(mprt) · srgb 125% · dci-p3 95% · 높낮이·틸트·스위블 · 리뷰 1,854건 251,230원"><div class="img-wrap"><img src="thumbs/p53.jpg" alt="한성 TFG30F20W 30인치 울트라와이드 200Hz" loading="lazy"></div><div class="card-title">53. 한성 TFG30F20W 30인치 울트라와이드 200Hz</div><div class="card-sub">넓은 화면으로 작업창 한눈에 보기</div></a>
-      <a class="card" href="https://link.coupang.com/a/jOJeXbaZB6" target="_blank" rel="noopener noreferrer" data-cat="digital" data-num="52" data-q="52 레노버 리전 24-10 24인치 240hz 게이밍 레노버 fhd 리전 24-10 240hz 피봇지원 무결점 게이밍 모니터, 60.45cm, legion 24-10 68c4gac4kr 24인치 fhd · fast ips · 240hz · 0.5ms(mprt) · 피벗·높낮이·스위블 스탠드 · srgb 99% · hdr10 · 3년 무상 a/s · 리뷰 747건 178,000원"><div class="img-wrap"><img src="thumbs/p52.jpg" alt="레노버 리전 24-10 24인치 240Hz 게이밍" loading="lazy"></div><div class="card-title">52. 레노버 리전 24-10 24인치 240Hz 게이밍</div><div class="card-sub">240Hz 빠른 반응 입문 게이밍 모니터</div></a>
-      <a class="card" href="https://link.coupang.com/a/jOwc7D4mWa" target="_blank" rel="noopener noreferrer" data-cat="digital" data-num="51" data-q="51 인터픽셀 ipu3212 32인치 4k uhd ips 인터픽셀 4k uhd ips 모니터 화이트, 80.01cm, ipu3212(무결점) 32인치 4k uhd · ips · 화이트 무결점 · 60hz · 스피커 3w+3w · hdmi 2.1×2 · dp 1.4×2 · 리뷰 257건 294,000원"><div class="img-wrap"><img src="thumbs/p51.jpg" alt="인터픽셀 IPU3212 32인치 4K UHD IPS" loading="lazy"></div><div class="card-title">51. 인터픽셀 IPU3212 32인치 4K UHD IPS</div><div class="card-sub">32인치 4K 넓은 작업 공간 확보</div></a>
-      <a class="card" href="https://link.coupang.com/a/jOjWpVrZ2y" target="_blank" rel="noopener noreferrer" data-cat="digital" data-num="50" data-q="50 msi 모던 md271ul 27인치 4k uhd ips msi 4k uhd 60hz ips pd65w c타입 무결점 모니터, 68.5cm, md271ul 27인치 4k uhd · ips · usb-c 65w pd · dci-p3 99% · srgb 139% · 리뷰 182건 274,500원"><div class="img-wrap"><img src="thumbs/p50.jpg" alt="MSI 모던 MD271UL 27인치 4K UHD IPS" loading="lazy"></div><div class="card-title">50. MSI 모던 MD271UL 27인치 4K UHD IPS</div><div class="card-sub">책상 위 깔끔한 4K 화질 모니터</div></a>
-      <a class="card" href="https://link.coupang.com/a/jNt1yWsAVg" target="_blank" rel="noopener noreferrer" data-cat="digital" data-num="49" data-q="49 한성컴퓨터 tfg32q18v 32인치 qhd 180hz 커브드 한성컴퓨터 qhd 커브드 리얼 180 게이밍 모니터, 80cm, tfg32q18v(일반) 32인치 qhd 2560×1440 · 1500r 커브드 · 180hz · 1ms(mprt) · 300nits · 3,000:1 · srgb 99% · dci-p3 90% · pbp/pip · 리뷰 525건 227,050원"><div class="img-wrap"><img src="thumbs/p49.jpg" alt="한성컴퓨터 TFG32Q18V 32인치 QHD 180Hz 커브드" loading="lazy"></div><div class="card-title">49. 한성컴퓨터 TFG32Q18V 32인치 QHD 180Hz 커브드</div><div class="card-sub">몰입감 좋은 32인치 커브드 QHD</div></a>
-      <a class="card" href="https://link.coupang.com/a/jNgrwb2aYe" target="_blank" rel="noopener noreferrer" data-cat="digital" data-num="48" data-q="48 lg 울트라기어 27gs60qc 27인치 qhd 180hz 커브드 lg전자 qhd 울트라기어 게이밍 모니터, 68.4cm, 27gs60qc 27인치 qhd 2560×1440 · 1000r 커브드 · 180hz(dp) · 1ms(gtg) · 300nits · 3,000:1 · srgb 99% · hdr10 · freesync · dp 1.4 · 리뷰 550건 250,000원"><div class="img-wrap"><img src="thumbs/p48.jpg" alt="LG 울트라기어 27GS60QC 27인치 QHD 180Hz 커브드" loading="lazy"></div><div class="card-title">48. LG 울트라기어 27GS60QC 27인치 QHD 180Hz 커브드</div><div class="card-sub">눈 편안한 27인치 QHD 커브드</div></a>
-      <a class="card" href="https://link.coupang.com/a/jM3IH0gCxo" target="_blank" rel="noopener noreferrer" data-cat="digital" data-num="47" data-q="47 에이수스 tuf vg27aqe5a 27인치 qhd 165hz 에이수스 qhd fast ips 165hz 0.3ms 300cd srgb 120 dci p3 90 tuf 게이밍 모니터, 68.58cm, vg27aqe5a 27인치 qhd 2560×1440 · fast ips 평면 · 165hz · 0.3ms(gtg) · 300nits · srgb 120% · hdr10 · g-sync 호환 · 스피커 내장 · dp 1.4 · 리뷰 266건 209,000원"><div class="img-wrap"><img src="thumbs/p47.jpg" alt="에이수스 TUF VG27AQE5A 27인치 QHD 165Hz" loading="lazy"></div><div class="card-title">47. 에이수스 TUF VG27AQE5A 27인치 QHD 165Hz</div><div class="card-sub">색감·주사율 균형 좋은 27인치</div></a>
-      <a class="card" href="https://link.coupang.com/a/jMQkO6KcCW" target="_blank" rel="noopener noreferrer" data-cat="digital" data-num="46" data-q="46 한성 tfg27q14p2 27인치 qhd 144hz 한성컴퓨터 qhd 평면형 27인치 게이밍 모니터, 68.5cm, tfg27q14p2(일반) 27인치 qhd 2560×1440 · ips 평면 · 144hz · 1ms(mprt) · 350nits · srgb 100% · g-sync 호환 · dp 1.4 · 무결점 179,550원 170,050원"><div class="img-wrap"><img src="thumbs/p46.jpg" alt="한성 TFG27Q14P2 27인치 QHD 144Hz" loading="lazy"></div><div class="card-title">46. 한성 TFG27Q14P2 27인치 QHD 144Hz</div><div class="card-sub">가성비 좋은 27인치 QHD 144Hz</div></a>
-      <a class="card" href="https://link.coupang.com/a/jMD12qOXsG" target="_blank" rel="noopener noreferrer" data-cat="living" data-num="45" data-q="45 코멧 깨끗한 천연펄프 키친타월 150매 × 8롤 코멧 깨끗한 천연펄프 2겹 키친타월 150매, 8롤, 1개 2겹 150매 × 8롤 = 총 1,200매 · 천연펄프 100% · 무형광 · 데즐 엠보싱 · 1m당 24원 · 리뷰 25만 건 · 평점 4.8 6,110원"><div class="img-wrap"><img src="thumbs/p45.jpg" alt="코멧 깨끗한 천연펄프 키친타월 150매 × 8롤" loading="lazy"></div><div class="card-title">45. 코멧 깨끗한 천연펄프 키친타월 150매 × 8롤</div><div class="card-sub">6,110원</div></a>
-      <a class="card" href="https://link.coupang.com/a/jLOXbqwdgq" target="_blank" rel="noopener noreferrer" data-cat="it" data-num="44" data-q="44 로지텍 alto keys k98m 무선 기계식 키보드 로지텍 alto keys k98m 무선 기계식 키보드, 오프화이트, 920-013582 (마블축) 98키 컴팩트 풀배열 · 마블축 40g 핫스왑 · unicushion 개스킷 · bt 5.1 + logi bolt · 3대 멀티페어링 · pbt 한/영 키캡 · 백라이트 off 최대 12개월 · 401×147×39.6mm · 1,100g 116,090원"><div class="img-wrap"><img src="thumbs/p44.jpg" alt="로지텍 ALTO KEYS K98M 무선 기계식 키보드" loading="lazy"></div><div class="card-title">44. 로지텍 ALTO KEYS K98M 무선 기계식 키보드</div><div class="card-sub">98키 컴팩트 풀배열</div></a>
-      <a class="card" href="https://link.coupang.com/a/jLFIB2GQjQ" target="_blank" rel="noopener noreferrer" data-cat="snack" data-num="43" data-q="43 크라운 참쌀설병 128g × 2봉 크라운 참쌀설병, 128g, 2개 128g×2봉 · 2개씩 낱개 포장 · 총 20개 · 10g당 175원 4,480원"><div class="img-wrap"><img src="thumbs/p43.jpg" alt="크라운 참쌀설병 128g × 2봉" loading="lazy"></div><div class="card-title">43. 크라운 참쌀설병 128g × 2봉</div><div class="card-sub">128g×2봉</div></a>
-      <a class="card" href="https://link.coupang.com/a/jLB9vBlU04" target="_blank" rel="noopener noreferrer" data-cat="living" data-num="42" data-q="42 히즈엔 무선 충전식 led 센서등 히즈엔 무선 충전식 동작 감지 센서등 자동인식 led 붙이는 조명, 웜옐로우, 1개 무선 충전식 · 움직임 감지 3~5m · 120° · 30초 자동 꺼짐 · 700mah · 8×8×2cm 8,790원"><div class="img-wrap"><img src="thumbs/p42.jpg" alt="히즈엔 무선 충전식 LED 센서등" loading="lazy"></div><div class="card-title">42. 히즈엔 무선 충전식 LED 센서등</div><div class="card-sub">무선 충전식</div></a>
-      <a class="card" href="https://link.coupang.com/a/jLphyvsO7w" target="_blank" rel="noopener noreferrer" data-cat="digital" data-num="41" data-q="41 로지텍 g733 무선 게이밍 헤드셋 로지텍 g733 무선 게이밍 헤드셋, 블랙, a00125 lightspeed 무선 · 29시간 배터리 · 278g · 40mm · dts 7.1 · enc 마이크 139,000원"><div class="img-wrap"><img src="thumbs/p41.jpg" alt="로지텍 G733 무선 게이밍 헤드셋" loading="lazy"></div><div class="card-title">41. 로지텍 G733 무선 게이밍 헤드셋</div><div class="card-sub">LIGHTSPEED 무선</div></a>
-      <a class="card" href="https://link.coupang.com/a/jLgA2u0BDU" target="_blank" rel="noopener noreferrer" data-cat="digital" data-num="40" data-q="40 한성 tfg32f24v2 32인치 240hz 한성컴퓨터 fhd 240hz 게이밍 커브드 모니터, 80.1cm, tfg32f24v2(일반) 32인치 1500r 커브드 · fhd 240hz · 1ms · 350nits · srgb 99% (무결점 217,550원) 208,050원"><div class="img-wrap"><img src="thumbs/p40.jpg" alt="한성 TFG32F24V2 32인치 240Hz" loading="lazy"></div><div class="card-title">40. 한성 TFG32F24V2 32인치 240Hz</div><div class="card-sub">32인치 1500R 커브드</div></a>
-      <a class="card" href="https://link.coupang.com/a/jLd8UUv2e4" target="_blank" rel="noopener noreferrer" data-cat="organize" data-num="39" data-q="39 매트리스 시트 고정 클립 4개 간편하게 시트 고정하는 매트리스 클립, 4개, 그레이 4개 · 1개당 1,840원 · 매트리스 안 들고 1초 시트 고정 7,360원"><div class="img-wrap"><img src="thumbs/p39.jpg" alt="매트리스 시트 고정 클립 4개" loading="lazy"></div><div class="card-title">39. 매트리스 시트 고정 클립 4개</div><div class="card-sub">7,360원</div></a>
-      <a class="card" href="https://link.coupang.com/a/jK9UyHiFc4" target="_blank" rel="noopener noreferrer" data-cat="living" data-num="38" data-q="38 아이깨끗해 핸드워시 파우더향 아이깨끗해 핸드워시 순 보송보송 파우더향 250ml, 1개 250ml 1개 · 100ml당 1,440원 · 항균 99.9% · 거품 펌프 3,600원"><div class="img-wrap"><img src="thumbs/p38.jpg" alt="아이깨끗해 핸드워시 파우더향" loading="lazy"></div><div class="card-title">38. 아이깨끗해 핸드워시 파우더향</div><div class="card-sub">250ml 1개</div></a>
-      <a class="card" href="https://link.coupang.com/a/jK5FmIFKNw" target="_blank" rel="noopener noreferrer" data-cat="car" data-num="37" data-q="37 금호 솔루스 ta21 출장장착 금호타이어 솔루스 ta21 225/55r17, 1개, 출장장착 직접 찾아오는 출장장착 · 배송/장착비 포함 · 밸런스·위치교환·폐타이어 무상 수거 86,220원"><div class="img-wrap"><img src="thumbs/p37.jpg" alt="금호 솔루스 TA21 출장장착" loading="lazy"></div><div class="card-title">37. 금호 솔루스 TA21 출장장착</div><div class="card-sub">직접 찾아오는 출장장착</div></a>
-      <a class="card" href="https://link.coupang.com/a/jKZuDQKyYK" target="_blank" rel="noopener noreferrer" data-cat="living" data-num="36" data-q="36 코멧 파워수압 필터 샤워기 코멧 홈 파워수압 필터 샤워기 본품 + 필터 2개입, 실버, 1개 본품+여분 필터 2개입 · 미세 살수판 · 3단 필터 · 와우 5,690원 6,290원"><div class="img-wrap"><img src="thumbs/p36.jpg" alt="코멧 파워수압 필터 샤워기" loading="lazy"></div><div class="card-title">36. 코멧 파워수압 필터 샤워기</div><div class="card-sub">본품+여분 필터 2개입</div></a>
-      <a class="card" href="https://link.coupang.com/a/jH3EtHXRQa" target="_blank" rel="noopener noreferrer" data-cat="car" data-num="35" data-q="35 소낙스 더 뷰 에탄올 2l×2 소낙스 워셔액 더 뷰 에탄올 2l × 2개 sonax 차량용 · 겨울용 에탄올 워셔액 2l×2 · x 하단 소낙스 3종 9,980원"><div class="img-wrap"><img src="thumbs/p35.jpg" alt="소낙스 더 뷰 에탄올 2L×2" loading="lazy"></div><div class="card-title">35. 소낙스 더 뷰 에탄올 2L×2</div><div class="card-sub">SONAX 차량용</div></a>
-      <a class="card" href="https://link.coupang.com/a/jKdeL8t5TU" target="_blank" rel="noopener noreferrer" data-cat="organize" data-num="34" data-q="34 코멧 사각 세탁망 50×60 2개 코멧 홈 메쉬 사각 세탁망 50 x 60 cm, 화이트, 2개 50×60cm 화이트 2개 · 4개 구성 4,830원 · 지퍼 커버형 3,390원"><div class="img-wrap"><img src="thumbs/p34.jpg" alt="코멧 사각 세탁망 50×60 2개" loading="lazy"></div><div class="card-title">34. 코멧 사각 세탁망 50×60 2개</div><div class="card-sub">50×60cm 화이트 2개</div></a>
-      <a class="card" href="https://link.coupang.com/a/jJ9GgYmljM" target="_blank" rel="noopener noreferrer" data-cat="digital" data-num="33" data-q="33 한성 tfg27f14p2 27인치 144hz 한성컴퓨터 fhd ips 144hz 게이밍 모니터, 68.6cm, tfg27f14p2(무결점) 27인치 fhd ips 144hz · 1ms · 350nits · 무결점 (일반 132,050원) 136,800원"><div class="img-wrap"><img src="thumbs/p33.jpg" alt="한성 TFG27F14P2 27인치 144Hz" loading="lazy"></div><div class="card-title">33. 한성 TFG27F14P2 27인치 144Hz</div><div class="card-sub">27인치 FHD IPS 144Hz</div></a>
-      <a class="card" href="https://link.coupang.com/a/jJOqVI3Eei" target="_blank" rel="noopener noreferrer" data-cat="tools" data-num="32" data-q="32 wd-40 방청제 220ml wd-40 방청제 220ml, 1개 스프레이형 220ml · 세정·윤활·방청 · 생활용품 베스트 27위 4,150원"><div class="img-wrap"><img src="thumbs/p32.jpg" alt="WD-40 방청제 220ml" loading="lazy"></div><div class="card-title">32. WD-40 방청제 220ml</div><div class="card-sub">스프레이형 220ml</div></a>
-      <a class="card" href="https://link.coupang.com/a/jHZCxp2kTs" target="_blank" rel="noopener noreferrer" data-cat="living" data-num="31" data-q="31 비페스타 클렌징티슈 46매 비페스타 클렌징티슈 세럼 모이스트 46매입, 1개 세럼 모이스트 46매 · 10매당 1,941원 · 캡형 8,930원"><div class="img-wrap"><img src="thumbs/p31.jpg" alt="비페스타 클렌징티슈 46매" loading="lazy"></div><div class="card-title">31. 비페스타 클렌징티슈 46매</div><div class="card-sub">세럼 모이스트 46매</div></a>
-      <a class="card" href="https://link.coupang.com/a/jGpLO5AZ8S" target="_blank" rel="noopener noreferrer" data-cat="it" data-num="30" data-q="30 로지텍 g502 x lightspeed 로지텍 g502 x lightspeed 무선 게이밍 마우스 mr0089, 화이트 무선 게이밍 마우스 · 102g · hero 25k · 13개 프로그래밍 컨트롤 · lightforce 광축 · 무한휠 · 최대 140시간 · usb-c · 정가 199,000원→117,810원 · 2026-12-22 15시 편 게시 117,810원"><div class="img-wrap"><img src="thumbs/p30.jpg" alt="로지텍 G502 X LIGHTSPEED" loading="lazy"></div><div class="card-title">30. 로지텍 G502 X LIGHTSPEED</div><div class="card-sub">무선 게이밍 마우스</div></a>
-      <a class="card" href="https://link.coupang.com/a/jEGc9TozU4" target="_blank" rel="noopener noreferrer" data-cat="it" data-num="29" data-q="29 스피디 보조배터리 10000 스피디 슬림 듀얼 10000 보조배터리 + c타입 케이블, bnd-2pcppb100a, 블랙 보조배터리 + c타입 케이블 포함 · 10000mah · 33,000원→8,990원 · 2026-12-22 09시 편 게시 8,990원"><div class="img-wrap"><img src="thumbs/p29.jpg" alt="스피디 보조배터리 10000" loading="lazy"></div><div class="card-title">29. 스피디 보조배터리 10000</div><div class="card-sub">보조배터리 + C타입 케이블 포함</div></a>
-      <a class="card" href="https://link.coupang.com/a/jEYciCXQo8" target="_blank" rel="noopener noreferrer" data-cat="it" data-num="28" data-q="28 소니 wh-ch720n 노이즈캔슬링 소니 가벼운 노이즈 캔슬링 헤드폰, wh-ch720n, 블랙, 50시간, 멀티단자 소니 노캔 헤드폰 · 192g · nc 35h/50h · 10분 충전 4.5h · 멀티포인트 · 정가 199,000원→130,660원 130,660원"><div class="img-wrap"><img src="thumbs/p28.jpg" alt="소니 WH-CH720N 노이즈캔슬링" loading="lazy"></div><div class="card-title">28. 소니 WH-CH720N 노이즈캔슬링</div><div class="card-sub">소니 노캔 헤드폰</div></a>
-      <a class="card" href="https://link.coupang.com/a/jGPqGI0ygS" target="_blank" rel="noopener noreferrer" data-cat="car" data-num="27" data-q="27 소낙스 유리용 자동차 타월 소낙스 마이크로화이버 유리용 자동차 타월, 1개 60×40cm · 3중 멀티레이어 · 양면 사용 · 국내 제조 · 정가 6,590원→5,500원 · 2026-12-22 21시 편 게시 5,500원"><div class="img-wrap"><img src="thumbs/p27.jpg" alt="소낙스 유리용 자동차 타월" loading="lazy"></div><div class="card-title">27. 소낙스 유리용 자동차 타월</div><div class="card-sub">60×40cm</div></a>
-      <a class="card" href="https://link.coupang.com/a/jEGi2BdkHc" target="_blank" rel="noopener noreferrer" data-cat="car" data-num="26" data-q="26 소낙스 차량 실내클리너 소낙스 차량 실내클리너, 500ml, 1개 sonax 차량용 · 19,300원→13,040원 13,040원"><div class="img-wrap"><img src="thumbs/p26.jpg" alt="소낙스 차량 실내클리너" loading="lazy"></div><div class="card-title">26. 소낙스 차량 실내클리너</div><div class="card-sub">SONAX 차량용</div></a>
-      <a class="card" href="https://link.coupang.com/a/jEGC3VDwZM" target="_blank" rel="noopener noreferrer" data-cat="car" data-num="25" data-q="25 소낙스 익스트림 광택왁스 소낙스 익스트림 세라믹 울트라 슬릭 디테일러 광택왁스, 750ml, 1개 sonax 차량용 · 세라믹 디테일러 광택왁스 · 29,000원→21,750원 21,750원"><div class="img-wrap"><img src="thumbs/p25.jpg" alt="소낙스 익스트림 광택왁스" loading="lazy"></div><div class="card-title">25. 소낙스 익스트림 광택왁스</div><div class="card-sub">SONAX 차량용</div></a>
-      <a class="card" href="https://link.coupang.com/a/jEscs5PxHE" target="_blank" rel="noopener noreferrer" data-cat="car" data-num="24" data-q="24 소낙스 워셔액 아이스 프레쉬 소낙스 워셔액 더 뷰 아이스 프레쉬 2l × 1개 sonax 차량용 · 겨울용 워셔액 · 100ml당 357원 7,130원"><div class="img-wrap"><img src="thumbs/p24.jpg" alt="소낙스 워셔액 아이스 프레쉬" loading="lazy"></div><div class="card-title">24. 소낙스 워셔액 아이스 프레쉬</div><div class="card-sub">SONAX 차량용</div></a>
-      <a class="card" href="https://link.coupang.com/a/jEGkOszUI0" target="_blank" rel="noopener noreferrer" data-cat="tools" data-num="23" data-q="23 스탠맨 충전 전동드라이버 스탠맨 c타입충전 리튬이온 전동 드라이버, 1개 c타입 충전 리튬이온 전동 드라이버 · 33,900원→18,800원 18,800원"><div class="img-wrap"><img src="thumbs/p23.jpg" alt="스탠맨 충전 전동드라이버" loading="lazy"></div><div class="card-title">23. 스탠맨 충전 전동드라이버</div><div class="card-sub">C타입 충전 리튬이온 전동 드라이버</div></a>
-      <a class="card" href="https://link.coupang.com/a/jEGmUHX1EG" target="_blank" rel="noopener noreferrer" data-cat="tools" data-num="22" data-q="22 스탠맨 복스알 소켓렌치 스탠맨 복스알 소켓렌치 46종 세트 검정색, 1세트 46종 복스알 소켓렌치 세트 12,500원"><div class="img-wrap"><img src="thumbs/p22.jpg" alt="스탠맨 복스알 소켓렌치" loading="lazy"></div><div class="card-title">22. 스탠맨 복스알 소켓렌치</div><div class="card-sub">46종 복스알 소켓렌치 세트</div></a>
-      <a class="card" href="https://link.coupang.com/a/jDCSeUXVka" target="_blank" rel="noopener noreferrer" data-cat="tools" data-num="21" data-q="21 보쉬 gsb 120-li 해머드릴 보쉬 충전 임팩 전동드릴 액세사리 12p 콘크리트 전동드라이버 해머드릴세트 gsb 120-li(1b), 1세트 액세서리 12p · 10.8v · 30n·m · 1.1kg 121,890원"><div class="img-wrap"><img src="thumbs/p21.jpg" alt="보쉬 GSB 120-LI 해머드릴" loading="lazy"></div><div class="card-title">21. 보쉬 GSB 120-LI 해머드릴</div><div class="card-sub">액세서리 12p</div></a>
-      <a class="card" href="https://link.coupang.com/a/jEGo7OvrWK" target="_blank" rel="noopener noreferrer" data-cat="organize" data-num="20" data-q="20 코멧 모던 슬림서랍장 3단 코멧 국내생산 모던 슬림서랍장, 화이트, 3단 국내생산 · 화이트 3단 · 26,000원→13,970원 13,970원"><div class="img-wrap"><img src="thumbs/p20.jpg" alt="코멧 모던 슬림서랍장 3단" loading="lazy"></div><div class="card-title">20. 코멧 모던 슬림서랍장 3단</div><div class="card-sub">국내생산</div></a>
-      <a class="card" href="https://link.coupang.com/a/jEGq5DaoDs" target="_blank" rel="noopener noreferrer" data-cat="organize" data-num="19" data-q="19 엠비코 팬트리 리빙박스 4개 엠비코 국내산 다용도 팬트리 리빙박스 m, 화이트, 4개 국내산 · m 화이트 4개 · 1개당 2,975원 11,900원"><div class="img-wrap"><img src="thumbs/p19.jpg" alt="엠비코 팬트리 리빙박스 4개" loading="lazy"></div><div class="card-title">19. 엠비코 팬트리 리빙박스 4개</div><div class="card-sub">11,900원</div></a>
-      <a class="card" href="https://link.coupang.com/a/jEGtbOwkfY" target="_blank" rel="noopener noreferrer" data-cat="winter" data-num="18" data-q="18 k2 세이프티 넥 게이터 케이투세이프티 베이직 넥 게이터, 네이비, 1개 k2 세이프티 · 네이비 · 17,500원→10,190원 10,190원"><div class="img-wrap"><img src="thumbs/p18.jpg" alt="K2 세이프티 넥 게이터" loading="lazy"></div><div class="card-title">18. K2 세이프티 넥 게이터</div><div class="card-sub">K2 세이프티</div></a>
-      <a class="card" href="https://link.coupang.com/a/jEGu0zwWOW" target="_blank" rel="noopener noreferrer" data-cat="winter" data-num="17" data-q="17 비안 방한 넥워머 2개 비안 동계 안감 털 방한 남성넥워머, 블랙, 2개 기모 안감 · 블랙 2개 · 1개당 2,800원 5,600원"><div class="img-wrap"><img src="thumbs/p17.jpg" alt="비안 방한 넥워머 2개" loading="lazy"></div><div class="card-title">17. 비안 방한 넥워머 2개</div><div class="card-sub">기모 안감</div></a>
-      <a class="card" href="https://link.coupang.com/a/jBDR6V6dye" target="_blank" rel="noopener noreferrer" data-cat="winter" data-num="16" data-q="16 하루온 군인핫팩 160g 30개 하루온 군인핫팩 포켓용 대용량 핫팩 160g, 30개 개당 422원 · 최대 20시간 · 최고 70°c 12,660원"><div class="img-wrap"><img src="thumbs/p16.jpg" alt="하루온 군인핫팩 160g 30개" loading="lazy"></div><div class="card-title">16. 하루온 군인핫팩 160g 30개</div><div class="card-sub">개당 422원</div></a>
-      <a class="card" href="https://link.coupang.com/a/jEZYnuZz8m" target="_blank" rel="noopener noreferrer" data-cat="snack" data-num="15" data-q="15 마당발 배추김치 10kg [로켓프레시] 마당발 배추김치, 10kg, 1개 로켓프레시 · 10kg 1개 · 100g당 190원 19,000원"><div class="img-wrap"><img src="thumbs/p15.jpg" alt="마당발 배추김치 10kg" loading="lazy"></div><div class="card-title">15. 마당발 배추김치 10kg</div><div class="card-sub">19,000원</div></a>
-      <a class="card" href="https://link.coupang.com/a/jEGy6PFKPQ" target="_blank" rel="noopener noreferrer" data-cat="snack" data-num="14" data-q="14 워너빈 시그니처 원두 1kg 워너빈 시그니쳐 블렌딩 원두 로스팅 홀빈, 1kg, 1개 홀빈 1kg · 10g당 193원 · 와우 18,330원 19,300원"><div class="img-wrap"><img src="thumbs/p14.jpg" alt="워너빈 시그니처 원두 1kg" loading="lazy"></div><div class="card-title">14. 워너빈 시그니처 원두 1kg</div><div class="card-sub">홀빈 1kg</div></a>
-      <a class="card" href="https://link.coupang.com/a/jBgkJaXLlR" target="_blank" rel="noopener noreferrer" data-cat="snack" data-num="13" data-q="13 제주 감귤 5kg 대과 귤로장생 당도선별 10brix 감귤 5kg(대과) 1박스 100g당 276원 · 귤로장생 10brix 13,800원"><div class="img-wrap"><img src="thumbs/p13.jpg" alt="제주 감귤 5kg 대과" loading="lazy"></div><div class="card-title">13. 제주 감귤 5kg 대과</div><div class="card-sub">100g당 276원</div></a>
-      <a class="card" href="https://link.coupang.com/a/jCTVvN2qse" target="_blank" rel="noopener noreferrer" data-cat="snack" data-num="12" data-q="12 설향 딸기 대과 500g 설향 딸기 대과, 500g, 1개 리뷰 약 17만 5천 건 · 100g당 1,998원 9,990원"><div class="img-wrap"><img src="thumbs/p12.jpg" alt="설향 딸기 대과 500g" loading="lazy"></div><div class="card-title">12. 설향 딸기 대과 500g</div><div class="card-sub">리뷰 약 17만 5천 건</div></a>
-      <a class="card" href="https://link.coupang.com/a/jDiMuGeVj4" target="_blank" rel="noopener noreferrer" data-cat="snack" data-num="11" data-q="11 진주햄 천하스틱 3봉 진주햄 천하스틱 오리지날 448g, 3개 448g×3봉(48개입) · 1봉 4,370원 13,110원"><div class="img-wrap"><img src="thumbs/p11.jpg" alt="진주햄 천하스틱 3봉" loading="lazy"></div><div class="card-title">11. 진주햄 천하스틱 3봉</div><div class="card-sub">448g×3봉(48개입)</div></a>
-      <a class="card" href="https://link.coupang.com/a/jBm2wvWFd6" target="_blank" rel="noopener noreferrer" data-cat="snack" data-num="10" data-q="10 삼립 미니약과 1kg 삼립 미니약과 1kg, 1개 10g당 76원 7,600원"><div class="img-wrap"><img src="thumbs/p10.jpg" alt="삼립 미니약과 1kg" loading="lazy"></div><div class="card-title">10. 삼립 미니약과 1kg</div><div class="card-sub">10g당 76원</div></a>
-      <a class="card" href="https://link.coupang.com/a/jHR02UJmMu" target="_blank" rel="noopener noreferrer" data-cat="digital" data-num="9" data-q="9 브라운 시리즈 7 세척 스테이션 braun 시리즈 7 전기면도기 + 세척 충전 스테이션 세트, 72-c7500cc 골드 전기면도기 + 세척·충전 스테이션 세트 · 360° 플렉스 헤드 · 3중 면도 시스템 · 60분 사용·5분 급속충전 · 건습식 방수 · 정가 175,198원→149,450원 · 2026-12-23 12시 편 게시 149,450원"><div class="img-wrap"><img src="thumbs/p09.jpg" alt="브라운 시리즈 7 세척 스테이션" loading="lazy"></div><div class="card-title">9. 브라운 시리즈 7 세척 스테이션</div><div class="card-sub">전기면도기 + 세척</div></a>
-      <a class="card" href="https://link.coupang.com/a/jGxXKiH5Vc" target="_blank" rel="noopener noreferrer" data-cat="digital" data-num="8" data-q="8 폴드8 울트라 자급제 256gb 삼성전자 갤럭시 z 폴드8 울트라 자급제 sm-f976n 바이올렛 쉐도우 256gb 바이올렛 쉐도우 256gb · 8.0형 메인·6.5형 커버 · 2억 화소 트리플 · 215g·4.1mm · 5,000mah · 정가 2,577,300원→2,422,600원 · 리뷰 1,408건 · 2026-12-22 x·인스타 게시 2,422,600원"><div class="img-wrap"><img src="thumbs/p08.jpg" alt="폴드8 울트라 자급제 256GB" loading="lazy"></div><div class="card-title">8. 폴드8 울트라 자급제 256GB</div><div class="card-sub">바이올렛 쉐도우 256GB</div></a>
-      <a class="card" href="https://link.coupang.com/a/jGxTWrVA2S" target="_blank" rel="noopener noreferrer" data-cat="digital" data-num="7" data-q="7 폴드8 자급제 256gb 삼성전자 갤럭시 z 폴드8 자급제 sm-f971n 라벤더 256gb 라벤더 256gb · 7.6형 4:3 메인·5.5형 커버 · 201g·4.5mm · 4,800mah · 정가 2,278,100원→2,141,400원 · 리뷰 7,168건 · 2026-12-22 x·인스타 게시 2,141,400원"><div class="img-wrap"><img src="thumbs/p07.jpg" alt="폴드8 자급제 256GB" loading="lazy"></div><div class="card-title">7. 폴드8 자급제 256GB</div><div class="card-sub">라벤더 256GB</div></a>
-      <a class="card" href="https://link.coupang.com/a/jGxV1fg4fQ" target="_blank" rel="noopener noreferrer" data-cat="digital" data-num="6" data-q="6 플립8 자급제 256gb 삼성전자 갤럭시 z 플립8 자급제 sm-f776n 크림 256gb 크림 256gb · 6.9형 메인·4.1형 커버 · 180g·6.1mm · 4,300mah · 정가 1,683,000원→1,582,000원 · 리뷰·평점 미확인(생략) · 2026-12-22 x·인스타 게시 1,582,000원"><div class="img-wrap"><img src="thumbs/p06.jpg" alt="플립8 자급제 256GB" loading="lazy"></div><div class="card-title">6. 플립8 자급제 256GB</div><div class="card-sub">크림 256GB</div></a>
-      <a class="card" href="https://link.coupang.com/a/jCWYdGT9QO" target="_blank" rel="noopener noreferrer" data-cat="digital" data-num="5" data-q="5 갤럭시 a37 자급제 128gb 삼성전자 갤럭시 a37 자급제 sm-a376n 어썸라벤더 128gb 어썸라벤더 128gb · 리뷰 550+ 522,900원"><div class="img-wrap"><img src="thumbs/p05.jpg" alt="갤럭시 A37 자급제 128GB" loading="lazy"></div><div class="card-title">5. 갤럭시 A37 자급제 128GB</div><div class="card-sub">어썸라벤더 128GB</div></a>
-      <a class="card" href="https://link.coupang.com/a/jBxt3Azec8" target="_blank" rel="noopener noreferrer" data-cat="digital" data-num="4" data-q="4 앤커 리버티4 프로 (anc) 앤커 사운드코어 리버티4 프로 노이즈캔슬링 블루투스 이어폰, 블랙, a3954 anc 블랙 a3954 117,900원"><div class="img-wrap"><img src="thumbs/p04.jpg" alt="앤커 리버티4 프로 (ANC)" loading="lazy"></div><div class="card-title">4. 앤커 리버티4 프로 (ANC)</div><div class="card-sub">ANC 블랙 A3954</div></a>
-      <a class="card" href="https://link.coupang.com/a/jz7QZwjhe0" target="_blank" rel="noopener noreferrer" data-cat="living" data-num="3" data-q="3 세타필 로션 591ml 세타필 모이스춰라이징 로션 591ml, 1개 100ml당 1,966원 · 정가 24,500원 11,620원"><div class="img-wrap"><img src="thumbs/p03.jpg" alt="세타필 로션 591ml" loading="lazy"></div><div class="card-title">3. 세타필 로션 591ml</div><div class="card-sub">100ml당 1,966원</div></a>
-      <a class="card" href="https://link.coupang.com/a/jBm0SH8lrg" target="_blank" rel="noopener noreferrer" data-cat="living" data-num="2" data-q="2 스너글 섬유탈취제 150ml 3개 스너글 섬유탈취제 스파클링 시트러스 본품, 150ml, 3개 스파클링 시트러스 150ml×3 · 100ml당 2,027원 9,120원"><div class="img-wrap"><img src="thumbs/p02.jpg" alt="스너글 섬유탈취제 150ml 3개" loading="lazy"></div><div class="card-title">2. 스너글 섬유탈취제 150ml 3개</div><div class="card-sub">스파클링 시트러스 150ml×3</div></a>
-      <a class="card" href="https://link.coupang.com/a/jBMXmitTk4" target="_blank" rel="noopener noreferrer" data-cat="living" data-num="1" data-q="1 슈퍼카미트 쿠션 슬리퍼 슈퍼카미트 남성용 경량 소프트 쿠션 슬리퍼 ss2009 경량 소프트 쿠션 슬리퍼 9,900원"><div class="img-wrap"><img src="thumbs/p01.jpg" alt="슈퍼카미트 쿠션 슬리퍼" loading="lazy"></div><div class="card-title">1. 슈퍼카미트 쿠션 슬리퍼</div><div class="card-sub">경량 소프트 쿠션 슬리퍼</div></a>
+      <a class="card" href="https://link.coupang.com/a/jXtpl0WK5c" target="_blank" rel="noopener noreferrer" data-cat="apple" data-num="68" data-q="68 애플 에어팟 프로 3 usb-c 화이트 apple 2025 에어팟 프로 3 usb-c 블루투스 이어폰, mfhp4kh/a, 화이트 화이트 · mfhp4kh/a · 심박 센서 · ip57 · usb-c · 후기 26,234건 309,000원 애플·디지털"><div class="img-wrap"><img src="thumbs/p68.jpg" alt="애플 에어팟 프로 3 USB-C 화이트" loading="lazy"></div><div class="badges"><span class="badge badge-cat">애플·디지털</span></div><div class="card-title">68. 애플 에어팟 프로 3 USB-C 화이트</div><div class="card-sub">소음 확 줄인 노캔, 최대 24시간 배터리</div></a>
+      <a class="card" href="https://link.coupang.com/a/jXrz5CE5pk" target="_blank" rel="noopener noreferrer" data-cat="apple" data-num="67" data-q="67 애플 맥북 에어 13 m5 16gb 512gb 스타라이트 apple 맥북 에어 13 m5칩, 스타라이트, m5 10코어, 8코어 gpu, 16gb, 512gb, 30w usb-c, 한글 (mdha4kh/a) 스타라이트 · 16gb · 512gb · 1.23kg · 최대 18시간 배터리 · 후기 1,244건 1,996,850원 애플·디지털"><div class="img-wrap"><img src="thumbs/p67.jpg" alt="애플 맥북 에어 13 M5 16GB 512GB 스타라이트" loading="lazy"></div><div class="badges"><span class="badge badge-cat">애플·디지털</span></div><div class="card-title">67. 애플 맥북 에어 13 M5 16GB 512GB 스타라이트</div><div class="card-sub">1.23kg 무소음, 최대 18시간 배터리</div></a>
+      <a class="card" href="https://link.coupang.com/a/jW2ckna6y4" target="_blank" rel="noopener noreferrer" data-cat="apple" data-num="66" data-q="66 애플 정품 애플워치 알파인 루프 49mm apple 정품 애플워치 알파인 루프, 다크 올리브 / 내추럴 티타늄, 49mm, medium, 1개 다크 올리브 / 내추럴 티타늄 · 49mm · medium · 밴드 단품(워치 본체 미포함) · 44·45·46·49mm 호환 · 후기 709건 116,000원 애플·디지털"><div class="img-wrap"><img src="thumbs/p66.jpg" alt="애플 정품 애플워치 알파인 루프 49mm" loading="lazy"></div><div class="badges"><span class="badge badge-cat">애플·디지털</span></div><div class="card-title">66. 애플 정품 애플워치 알파인 루프 49mm</div><div class="card-sub">튼튼한 직조·티타늄 후크 밴드</div></a>
+      <a class="card" href="https://link.coupang.com/a/jWCFDVlmHA" target="_blank" rel="noopener noreferrer" data-cat="apple" data-num="65" data-q="65 애플 에어태그 2세대 4개 apple 에어태그 2세대, 4개 4개팩 · 개당 약 37,428원 · 후기 2,050건 149,710원 애플·디지털"><div class="img-wrap"><img src="thumbs/p65.jpg" alt="애플 에어태그 2세대 4개" loading="lazy"></div><div class="badges"><span class="badge badge-cat">애플·디지털</span><span class="badge badge-price">개당 약 37,428원</span></div><div class="card-title">65. 애플 에어태그 2세대 4개</div><div class="card-sub">잃어버리기 전에 위치 바로 확인</div></a>
+      <a class="card" href="https://link.coupang.com/a/jVCD3XfArY" target="_blank" rel="noopener noreferrer" data-cat="apple" data-num="64" data-q="64 애플 정품 스포츠 밴드 46mm apple 정품 애플워치 스포츠 밴드, 블랙, 46mm, m/l, 1개 블랙 · 46mm · m/l · 밴드 단품(워치 본체 미포함) · 후기 2,608건 60,000원 애플·디지털"><div class="img-wrap"><img src="thumbs/p64.jpg" alt="애플 정품 스포츠 밴드 46mm" loading="lazy"></div><div class="badges"><span class="badge badge-cat">애플·디지털</span></div><div class="card-title">64. 애플 정품 스포츠 밴드 46mm</div><div class="card-sub">부드럽고 가벼운 정품 실리콘 밴드</div></a>
+      <a class="card" href="https://link.coupang.com/a/jVwg9aXOy4" target="_blank" rel="noopener noreferrer" data-cat="apple" data-num="63" data-q="63 애플워치 se3 40mm gps apple 2026 애플워치 se3 알루미늄 케이스, 스타라이트, 40mm, gps, 샌드, s/m 상시표시형 디스플레이 · 50m 방수 · 최대 18시간 배터리 · usb-c 충전 · 후기 1,612건 317,800원 애플·디지털"><div class="img-wrap"><img src="thumbs/p63.jpg" alt="애플워치 SE3 40mm GPS" loading="lazy"></div><div class="badges"><span class="badge badge-cat">애플·디지털</span></div><div class="card-title">63. 애플워치 SE3 40mm GPS</div><div class="card-sub">건강·알림 체크 가볍게 시작해요</div></a>
+      <a class="card" href="https://link.coupang.com/a/jVmtv9v8pM" target="_blank" rel="noopener noreferrer" data-cat="apple" data-num="62" data-q="62 애플 정품 20w usb-c 어댑터 apple 정품 전원 어댑터 20w usb c, 화이트, 1개 정품 20w usb-c pd · 한국형 2구 플러그 · 화이트 · 후기 89,032건 20,920원 애플·디지털"><div class="img-wrap"><img src="thumbs/p62.jpg" alt="애플 정품 20W USB-C 어댑터" loading="lazy"></div><div class="badges"><span class="badge badge-cat">애플·디지털</span></div><div class="card-title">62. 애플 정품 20W USB-C 어댑터</div><div class="card-sub">정품 20W로 안정적인 고속 충전</div></a>
+      <a class="card" href="https://link.coupang.com/a/jUWRr2eCWq" target="_blank" rel="noopener noreferrer" data-cat="apple" data-num="61" data-q="61 애플 iphone 17e 자급제 256gb apple iphone 17e 자급제, 소프트 핑크, 256gb a19 칩 · 256gb · 170g · 6.1인치 · 최대 26시간 배터리 · qi2 맥세이프 15w · 후기 1,512건 1,092,500원 애플·디지털"><div class="img-wrap"><img src="thumbs/p61.jpg" alt="애플 iPhone 17e 자급제 256GB" loading="lazy"></div><div class="badges"><span class="badge badge-cat">애플·디지털</span></div><div class="card-title">61. 애플 iPhone 17e 자급제 256GB</div><div class="card-sub">가볍고 깔끔한 자급제 아이폰</div></a>
+      <a class="card" href="https://link.coupang.com/a/jTHx5ZAVKm" target="_blank" rel="noopener noreferrer" data-cat="apple" data-num="60" data-q="60 애플 에어팟 5 anc apple 2026 에어팟 5 액티브 노이즈 캔슬링 블루투스 이어폰, mkfw4kh/a, 화이트 오픈형 anc · h2 칩 · ip57 · anc 최대 4시간(케이스 포함 20시간) · 후기 3,822건 188,520원 애플·디지털"><div class="img-wrap"><img src="thumbs/p60.jpg" alt="애플 에어팟 5 ANC" loading="lazy"></div><div class="badges"><span class="badge badge-cat">애플·디지털</span></div><div class="card-title">60. 애플 에어팟 5 ANC</div><div class="card-sub">노이즈 캔슬링으로 조용한 몰입</div></a>
+      <a class="card" href="https://link.coupang.com/a/jTiUhWePW8" target="_blank" rel="noopener noreferrer" data-cat="apple" data-num="59" data-q="59 애플 usb-c earpods 이어폰 apple usb-c 커넥터 earpods, myqy3zp/a, 화이트 usb-c 유선 · 오픈형 · 내장 마이크 · 리모컨 · 후기 22,236건 · 평점 4.8 27,440원 애플·디지털"><div class="img-wrap"><img src="thumbs/p59.jpg" alt="애플 USB-C EarPods 이어폰" loading="lazy"></div><div class="badges"><span class="badge badge-cat">애플·디지털</span></div><div class="card-title">59. 애플 USB-C EarPods 이어폰</div><div class="card-sub">끊김·충전 걱정 없는 유선 이어폰</div></a>
+      <a class="card" href="https://link.coupang.com/a/jSr7vxSOOa" target="_blank" rel="noopener noreferrer" data-cat="apple" data-num="58" data-q="58 애플 아이패드 a16 128gb 핑크 apple 2025 아이패드 (a16 모델), 핑크, 128gb, wi-fi a16 칩 · 128gb · 27.6cm liquid retina · 477g · 7mm · 20w usb-c 어댑터 동봉 · touch id · 후기 9,785건 681,900원 애플·디지털"><div class="img-wrap"><img src="thumbs/p58.jpg" alt="애플 아이패드 A16 128GB 핑크" loading="lazy"></div><div class="badges"><span class="badge badge-cat">애플·디지털</span></div><div class="card-title">58. 애플 아이패드 A16 128GB 핑크</div><div class="card-sub">필기·영상용 가성비 아이패드</div></a>
+      <a class="card" href="https://link.coupang.com/a/jQonF1URPM" target="_blank" rel="noopener noreferrer" data-cat="monitor" data-num="57" data-q="57 tcl 25g64 25인치 300hz 미니led tcl fhd qd mini led 게임 모니터, 62cm, 25g64 25인치 fhd · qd mini led · 300hz · hdr600 · dci-p3 97% · hdmi 2.1 · 리뷰 1,125건 239,000원 모니터·pc"><div class="img-wrap"><img src="thumbs/p57.jpg" alt="TCL 25G64 25인치 300Hz 미니LED" loading="lazy"></div><div class="badges"><span class="badge badge-cat">모니터·PC</span></div><div class="card-title">57. TCL 25G64 25인치 300Hz 미니LED</div><div class="card-sub">300Hz 미니LED 선명한 게이밍 화면</div></a>
+      <a class="card" href="https://link.coupang.com/a/jP88ScS7t6" target="_blank" rel="noopener noreferrer" data-cat="food" data-num="56" data-q="56 농심 신라면 120g 10개 농심 신라면 120g, 10개 매운맛 국물라면 · 5개입×2봉(120g×10) · 물 550ml·4분 30초 · 개당 747원 · 100g당 623원 · 상품평 1,055,589건 7,470원 식품"><div class="img-wrap"><img src="thumbs/p56.jpg" alt="농심 신라면 120g 10개" loading="lazy"></div><div class="badges"><span class="badge badge-cat">식품</span><span class="badge badge-price">개당 747원</span></div><div class="card-title">56. 농심 신라면 120g 10개</div><div class="card-sub">쟁여두기 좋은 기본 얼큰 라면</div></a>
+      <a class="card" href="https://link.coupang.com/a/jP7TLplZsG" target="_blank" rel="noopener noreferrer" data-cat="beauty" data-num="55" data-q="55 아브카 노워시 트리트먼트 헤어팩 화이트머스크 200ml 아브카 노워시 트리트먼트 헤어팩 화이트머스크, 200ml, 1개 노워시 트리트먼트 · 화이트머스크 향 · 200ml · 씻어내지 않고 드라이만 · 100ml당 3,450원 · 리뷰 3,258건 · 평점 4.5 6,900원 뷰티·건강"><div class="img-wrap"><img src="thumbs/p55.jpg" alt="아브카 노워시 트리트먼트 헤어팩 화이트머스크 200ml" loading="lazy"></div><div class="badges"><span class="badge badge-cat">뷰티·건강</span><span class="badge badge-price">100mL당 3,450원</span></div><div class="card-title">55. 아브카 노워시 트리트먼트 헤어팩 화이트머스크 200ml</div><div class="card-sub">씻어내지 않고 칙칙 뿌리는 헤어팩</div></a>
+      <a class="card" href="https://link.coupang.com/a/jPYzaPVVqm" target="_blank" rel="noopener noreferrer" data-cat="monitor" data-num="54" data-q="54 필립스 27m2n3500pf 27인치 qhd 260hz 필립스 qhd 에브니아 260 fast ips 프리싱크 ai hdr 게이밍 무결점 모니터, 68.5cm, 27m2n3500pf 27인치 qhd · fast ips · 260hz · 0.3ms(mprt) · hdr10 · srgb 120% · dci-p3 95% · g-sync 호환 · 리뷰 105건 246,000원 모니터·pc"><div class="img-wrap"><img src="thumbs/p54.jpg" alt="필립스 27M2N3500PF 27인치 QHD 260Hz" loading="lazy"></div><div class="badges"><span class="badge badge-cat">모니터·PC</span></div><div class="card-title">54. 필립스 27M2N3500PF 27인치 QHD 260Hz</div><div class="card-sub">QHD 260Hz 부드러운 작업·게임 화면</div></a>
+      <a class="card" href="https://link.coupang.com/a/jO8WLrdoI0" target="_blank" rel="noopener noreferrer" data-cat="monitor" data-num="53" data-q="53 한성 tfg30f20w 30인치 울트라와이드 200hz 한성컴퓨터 wfhd 울트라 와이드 200hz 게이밍 모니터, 74.9cm, tfg30f20w(무결점) 30인치 21:9 · wfhd 2560×1080 · va 1500r · 200hz · 1ms(mprt) · srgb 125% · dci-p3 95% · 높낮이·틸트·스위블 · 리뷰 1,854건 251,230원 모니터·pc"><div class="img-wrap"><img src="thumbs/p53.jpg" alt="한성 TFG30F20W 30인치 울트라와이드 200Hz" loading="lazy"></div><div class="badges"><span class="badge badge-cat">모니터·PC</span></div><div class="card-title">53. 한성 TFG30F20W 30인치 울트라와이드 200Hz</div><div class="card-sub">넓은 화면으로 작업창 한눈에 보기</div></a>
+      <a class="card" href="https://link.coupang.com/a/jOJeXbaZB6" target="_blank" rel="noopener noreferrer" data-cat="monitor" data-num="52" data-q="52 레노버 리전 24-10 24인치 240hz 게이밍 레노버 fhd 리전 24-10 240hz 피봇지원 무결점 게이밍 모니터, 60.45cm, legion 24-10 68c4gac4kr 24인치 fhd · fast ips · 240hz · 0.5ms(mprt) · 피벗·높낮이·스위블 스탠드 · srgb 99% · hdr10 · 3년 무상 a/s · 리뷰 747건 178,000원 모니터·pc"><div class="img-wrap"><img src="thumbs/p52.jpg" alt="레노버 리전 24-10 24인치 240Hz 게이밍" loading="lazy"></div><div class="badges"><span class="badge badge-cat">모니터·PC</span></div><div class="card-title">52. 레노버 리전 24-10 24인치 240Hz 게이밍</div><div class="card-sub">240Hz 빠른 반응 입문 게이밍 모니터</div></a>
+      <a class="card" href="https://link.coupang.com/a/jOwc7D4mWa" target="_blank" rel="noopener noreferrer" data-cat="monitor" data-num="51" data-q="51 인터픽셀 ipu3212 32인치 4k uhd ips 인터픽셀 4k uhd ips 모니터 화이트, 80.01cm, ipu3212(무결점) 32인치 4k uhd · ips · 화이트 무결점 · 60hz · 스피커 3w+3w · hdmi 2.1×2 · dp 1.4×2 · 리뷰 257건 294,000원 모니터·pc"><div class="img-wrap"><img src="thumbs/p51.jpg" alt="인터픽셀 IPU3212 32인치 4K UHD IPS" loading="lazy"></div><div class="badges"><span class="badge badge-cat">모니터·PC</span></div><div class="card-title">51. 인터픽셀 IPU3212 32인치 4K UHD IPS</div><div class="card-sub">32인치 4K 넓은 작업 공간 확보</div></a>
+      <a class="card" href="https://link.coupang.com/a/jOjWpVrZ2y" target="_blank" rel="noopener noreferrer" data-cat="monitor" data-num="50" data-q="50 msi 모던 md271ul 27인치 4k uhd ips msi 4k uhd 60hz ips pd65w c타입 무결점 모니터, 68.5cm, md271ul 27인치 4k uhd · ips · usb-c 65w pd · dci-p3 99% · srgb 139% · 리뷰 182건 274,500원 모니터·pc"><div class="img-wrap"><img src="thumbs/p50.jpg" alt="MSI 모던 MD271UL 27인치 4K UHD IPS" loading="lazy"></div><div class="badges"><span class="badge badge-cat">모니터·PC</span></div><div class="card-title">50. MSI 모던 MD271UL 27인치 4K UHD IPS</div><div class="card-sub">책상 위 깔끔한 4K 화질 모니터</div></a>
+      <a class="card" href="https://link.coupang.com/a/jNt1yWsAVg" target="_blank" rel="noopener noreferrer" data-cat="monitor" data-num="49" data-q="49 한성컴퓨터 tfg32q18v 32인치 qhd 180hz 커브드 한성컴퓨터 qhd 커브드 리얼 180 게이밍 모니터, 80cm, tfg32q18v(일반) 32인치 qhd 2560×1440 · 1500r 커브드 · 180hz · 1ms(mprt) · 300nits · 3,000:1 · srgb 99% · dci-p3 90% · pbp/pip · 리뷰 525건 227,050원 모니터·pc"><div class="img-wrap"><img src="thumbs/p49.jpg" alt="한성컴퓨터 TFG32Q18V 32인치 QHD 180Hz 커브드" loading="lazy"></div><div class="badges"><span class="badge badge-cat">모니터·PC</span></div><div class="card-title">49. 한성컴퓨터 TFG32Q18V 32인치 QHD 180Hz 커브드</div><div class="card-sub">몰입감 좋은 32인치 커브드 QHD</div></a>
+      <a class="card" href="https://link.coupang.com/a/jNgrwb2aYe" target="_blank" rel="noopener noreferrer" data-cat="monitor" data-num="48" data-q="48 lg 울트라기어 27gs60qc 27인치 qhd 180hz 커브드 lg전자 qhd 울트라기어 게이밍 모니터, 68.4cm, 27gs60qc 27인치 qhd 2560×1440 · 1000r 커브드 · 180hz(dp) · 1ms(gtg) · 300nits · 3,000:1 · srgb 99% · hdr10 · freesync · dp 1.4 · 리뷰 550건 250,000원 모니터·pc"><div class="img-wrap"><img src="thumbs/p48.jpg" alt="LG 울트라기어 27GS60QC 27인치 QHD 180Hz 커브드" loading="lazy"></div><div class="badges"><span class="badge badge-cat">모니터·PC</span></div><div class="card-title">48. LG 울트라기어 27GS60QC 27인치 QHD 180Hz 커브드</div><div class="card-sub">눈 편안한 27인치 QHD 커브드</div></a>
+      <a class="card" href="https://link.coupang.com/a/jM3IH0gCxo" target="_blank" rel="noopener noreferrer" data-cat="monitor" data-num="47" data-q="47 에이수스 tuf vg27aqe5a 27인치 qhd 165hz 에이수스 qhd fast ips 165hz 0.3ms 300cd srgb 120 dci p3 90 tuf 게이밍 모니터, 68.58cm, vg27aqe5a 27인치 qhd 2560×1440 · fast ips 평면 · 165hz · 0.3ms(gtg) · 300nits · srgb 120% · hdr10 · g-sync 호환 · 스피커 내장 · dp 1.4 · 리뷰 266건 209,000원 모니터·pc"><div class="img-wrap"><img src="thumbs/p47.jpg" alt="에이수스 TUF VG27AQE5A 27인치 QHD 165Hz" loading="lazy"></div><div class="badges"><span class="badge badge-cat">모니터·PC</span></div><div class="card-title">47. 에이수스 TUF VG27AQE5A 27인치 QHD 165Hz</div><div class="card-sub">색감·주사율 균형 좋은 27인치</div></a>
+      <a class="card" href="https://link.coupang.com/a/jMQkO6KcCW" target="_blank" rel="noopener noreferrer" data-cat="monitor" data-num="46" data-q="46 한성 tfg27q14p2 27인치 qhd 144hz 한성컴퓨터 qhd 평면형 27인치 게이밍 모니터, 68.5cm, tfg27q14p2(일반) 27인치 qhd 2560×1440 · ips 평면 · 144hz · 1ms(mprt) · 350nits · srgb 100% · g-sync 호환 · dp 1.4 · 무결점 179,550원 170,050원 모니터·pc"><div class="img-wrap"><img src="thumbs/p46.jpg" alt="한성 TFG27Q14P2 27인치 QHD 144Hz" loading="lazy"></div><div class="badges"><span class="badge badge-cat">모니터·PC</span></div><div class="card-title">46. 한성 TFG27Q14P2 27인치 QHD 144Hz</div><div class="card-sub">가성비 좋은 27인치 QHD 144Hz</div></a>
+      <a class="card" href="https://link.coupang.com/a/jMD12qOXsG" target="_blank" rel="noopener noreferrer" data-cat="living" data-num="45" data-q="45 코멧 깨끗한 천연펄프 키친타월 150매 × 8롤 코멧 깨끗한 천연펄프 2겹 키친타월 150매, 8롤, 1개 2겹 150매 × 8롤 = 총 1,200매 · 천연펄프 100% · 무형광 · 데즐 엠보싱 · 1m당 24원 · 리뷰 25만 건 · 평점 4.8 6,110원 생활용품"><div class="img-wrap"><img src="thumbs/p45.jpg" alt="코멧 깨끗한 천연펄프 키친타월 150매 × 8롤" loading="lazy"></div><div class="badges"><span class="badge badge-cat">생활용품</span><span class="badge badge-price">1m당 24원</span></div><div class="card-title">45. 코멧 깨끗한 천연펄프 키친타월 150매 × 8롤</div><div class="card-sub">6,110원</div></a>
+      <a class="card" href="https://link.coupang.com/a/jLOXbqwdgq" target="_blank" rel="noopener noreferrer" data-cat="monitor" data-num="44" data-q="44 로지텍 alto keys k98m 무선 기계식 키보드 로지텍 alto keys k98m 무선 기계식 키보드, 오프화이트, 920-013582 (마블축) 98키 컴팩트 풀배열 · 마블축 40g 핫스왑 · unicushion 개스킷 · bt 5.1 + logi bolt · 3대 멀티페어링 · pbt 한/영 키캡 · 백라이트 off 최대 12개월 · 401×147×39.6mm · 1,100g 116,090원 모니터·pc"><div class="img-wrap"><img src="thumbs/p44.jpg" alt="로지텍 ALTO KEYS K98M 무선 기계식 키보드" loading="lazy"></div><div class="badges"><span class="badge badge-cat">모니터·PC</span></div><div class="card-title">44. 로지텍 ALTO KEYS K98M 무선 기계식 키보드</div><div class="card-sub">98키 컴팩트 풀배열</div></a>
+      <a class="card" href="https://link.coupang.com/a/jLFIB2GQjQ" target="_blank" rel="noopener noreferrer" data-cat="food" data-num="43" data-q="43 크라운 참쌀설병 128g × 2봉 크라운 참쌀설병, 128g, 2개 128g×2봉 · 2개씩 낱개 포장 · 총 20개 · 10g당 175원 4,480원 식품"><div class="img-wrap"><img src="thumbs/p43.jpg" alt="크라운 참쌀설병 128g × 2봉" loading="lazy"></div><div class="badges"><span class="badge badge-cat">식품</span><span class="badge badge-price">10g당 175원</span></div><div class="card-title">43. 크라운 참쌀설병 128g × 2봉</div><div class="card-sub">128g×2봉</div></a>
+      <a class="card" href="https://link.coupang.com/a/jLB9vBlU04" target="_blank" rel="noopener noreferrer" data-cat="living" data-num="42" data-q="42 히즈엔 무선 충전식 led 센서등 히즈엔 무선 충전식 동작 감지 센서등 자동인식 led 붙이는 조명, 웜옐로우, 1개 무선 충전식 · 움직임 감지 3~5m · 120° · 30초 자동 꺼짐 · 700mah · 8×8×2cm 8,790원 생활용품"><div class="img-wrap"><img src="thumbs/p42.jpg" alt="히즈엔 무선 충전식 LED 센서등" loading="lazy"></div><div class="badges"><span class="badge badge-cat">생활용품</span></div><div class="card-title">42. 히즈엔 무선 충전식 LED 센서등</div><div class="card-sub">무선 충전식</div></a>
+      <a class="card" href="https://link.coupang.com/a/jLphyvsO7w" target="_blank" rel="noopener noreferrer" data-cat="monitor" data-num="41" data-q="41 로지텍 g733 무선 게이밍 헤드셋 로지텍 g733 무선 게이밍 헤드셋, 블랙, a00125 lightspeed 무선 · 29시간 배터리 · 278g · 40mm · dts 7.1 · enc 마이크 139,000원 모니터·pc"><div class="img-wrap"><img src="thumbs/p41.jpg" alt="로지텍 G733 무선 게이밍 헤드셋" loading="lazy"></div><div class="badges"><span class="badge badge-cat">모니터·PC</span></div><div class="card-title">41. 로지텍 G733 무선 게이밍 헤드셋</div><div class="card-sub">LIGHTSPEED 무선</div></a>
+      <a class="card" href="https://link.coupang.com/a/jLgA2u0BDU" target="_blank" rel="noopener noreferrer" data-cat="monitor" data-num="40" data-q="40 한성 tfg32f24v2 32인치 240hz 한성컴퓨터 fhd 240hz 게이밍 커브드 모니터, 80.1cm, tfg32f24v2(일반) 32인치 1500r 커브드 · fhd 240hz · 1ms · 350nits · srgb 99% (무결점 217,550원) 208,050원 모니터·pc"><div class="img-wrap"><img src="thumbs/p40.jpg" alt="한성 TFG32F24V2 32인치 240Hz" loading="lazy"></div><div class="badges"><span class="badge badge-cat">모니터·PC</span></div><div class="card-title">40. 한성 TFG32F24V2 32인치 240Hz</div><div class="card-sub">32인치 1500R 커브드</div></a>
+      <a class="card" href="https://link.coupang.com/a/jLd8UUv2e4" target="_blank" rel="noopener noreferrer" data-cat="living" data-num="39" data-q="39 매트리스 시트 고정 클립 4개 간편하게 시트 고정하는 매트리스 클립, 4개, 그레이 4개 · 1개당 1,840원 · 매트리스 안 들고 1초 시트 고정 7,360원 생활용품"><div class="img-wrap"><img src="thumbs/p39.jpg" alt="매트리스 시트 고정 클립 4개" loading="lazy"></div><div class="badges"><span class="badge badge-cat">생활용품</span><span class="badge badge-price">1개당 1,840원</span></div><div class="card-title">39. 매트리스 시트 고정 클립 4개</div><div class="card-sub">7,360원</div></a>
+      <a class="card" href="https://link.coupang.com/a/jK9UyHiFc4" target="_blank" rel="noopener noreferrer" data-cat="living" data-num="38" data-q="38 아이깨끗해 핸드워시 파우더향 아이깨끗해 핸드워시 순 보송보송 파우더향 250ml, 1개 250ml 1개 · 100ml당 1,440원 · 항균 99.9% · 거품 펌프 3,600원 생활용품"><div class="img-wrap"><img src="thumbs/p38.jpg" alt="아이깨끗해 핸드워시 파우더향" loading="lazy"></div><div class="badges"><span class="badge badge-cat">생활용품</span><span class="badge badge-price">100ml당 1,440원</span></div><div class="card-title">38. 아이깨끗해 핸드워시 파우더향</div><div class="card-sub">250ml 1개</div></a>
+      <a class="card" href="https://link.coupang.com/a/jK5FmIFKNw" target="_blank" rel="noopener noreferrer" data-cat="cartool" data-num="37" data-q="37 금호 솔루스 ta21 출장장착 금호타이어 솔루스 ta21 225/55r17, 1개, 출장장착 직접 찾아오는 출장장착 · 배송/장착비 포함 · 밸런스·위치교환·폐타이어 무상 수거 86,220원 자동차·공구"><div class="img-wrap"><img src="thumbs/p37.jpg" alt="금호 솔루스 TA21 출장장착" loading="lazy"></div><div class="badges"><span class="badge badge-cat">자동차·공구</span></div><div class="card-title">37. 금호 솔루스 TA21 출장장착</div><div class="card-sub">직접 찾아오는 출장장착</div></a>
+      <a class="card" href="https://link.coupang.com/a/jKZuDQKyYK" target="_blank" rel="noopener noreferrer" data-cat="living" data-num="36" data-q="36 코멧 파워수압 필터 샤워기 코멧 홈 파워수압 필터 샤워기 본품 + 필터 2개입, 실버, 1개 본품+여분 필터 2개입 · 미세 살수판 · 3단 필터 · 와우 5,690원 6,290원 생활용품"><div class="img-wrap"><img src="thumbs/p36.jpg" alt="코멧 파워수압 필터 샤워기" loading="lazy"></div><div class="badges"><span class="badge badge-cat">생활용품</span></div><div class="card-title">36. 코멧 파워수압 필터 샤워기</div><div class="card-sub">본품+여분 필터 2개입</div></a>
+      <a class="card" href="https://link.coupang.com/a/jH3EtHXRQa" target="_blank" rel="noopener noreferrer" data-cat="cartool" data-num="35" data-q="35 소낙스 더 뷰 에탄올 2l×2 소낙스 워셔액 더 뷰 에탄올 2l × 2개 sonax 차량용 · 겨울용 에탄올 워셔액 2l×2 · x 하단 소낙스 3종 9,980원 자동차·공구"><div class="img-wrap"><img src="thumbs/p35.jpg" alt="소낙스 더 뷰 에탄올 2L×2" loading="lazy"></div><div class="badges"><span class="badge badge-cat">자동차·공구</span></div><div class="card-title">35. 소낙스 더 뷰 에탄올 2L×2</div><div class="card-sub">SONAX 차량용</div></a>
+      <a class="card" href="https://link.coupang.com/a/jKdeL8t5TU" target="_blank" rel="noopener noreferrer" data-cat="living" data-num="34" data-q="34 코멧 사각 세탁망 50×60 2개 코멧 홈 메쉬 사각 세탁망 50 x 60 cm, 화이트, 2개 50×60cm 화이트 2개 · 4개 구성 4,830원 · 지퍼 커버형 3,390원 생활용품"><div class="img-wrap"><img src="thumbs/p34.jpg" alt="코멧 사각 세탁망 50×60 2개" loading="lazy"></div><div class="badges"><span class="badge badge-cat">생활용품</span></div><div class="card-title">34. 코멧 사각 세탁망 50×60 2개</div><div class="card-sub">50×60cm 화이트 2개</div></a>
+      <a class="card" href="https://link.coupang.com/a/jJ9GgYmljM" target="_blank" rel="noopener noreferrer" data-cat="monitor" data-num="33" data-q="33 한성 tfg27f14p2 27인치 144hz 한성컴퓨터 fhd ips 144hz 게이밍 모니터, 68.6cm, tfg27f14p2(무결점) 27인치 fhd ips 144hz · 1ms · 350nits · 무결점 (일반 132,050원) 136,800원 모니터·pc"><div class="img-wrap"><img src="thumbs/p33.jpg" alt="한성 TFG27F14P2 27인치 144Hz" loading="lazy"></div><div class="badges"><span class="badge badge-cat">모니터·PC</span></div><div class="card-title">33. 한성 TFG27F14P2 27인치 144Hz</div><div class="card-sub">27인치 FHD IPS 144Hz</div></a>
+      <a class="card" href="https://link.coupang.com/a/jJOqVI3Eei" target="_blank" rel="noopener noreferrer" data-cat="cartool" data-num="32" data-q="32 wd-40 방청제 220ml wd-40 방청제 220ml, 1개 스프레이형 220ml · 세정·윤활·방청 · 생활용품 베스트 27위 4,150원 자동차·공구"><div class="img-wrap"><img src="thumbs/p32.jpg" alt="WD-40 방청제 220ml" loading="lazy"></div><div class="badges"><span class="badge badge-cat">자동차·공구</span></div><div class="card-title">32. WD-40 방청제 220ml</div><div class="card-sub">스프레이형 220ml</div></a>
+      <a class="card" href="https://link.coupang.com/a/jHZCxp2kTs" target="_blank" rel="noopener noreferrer" data-cat="beauty" data-num="31" data-q="31 비페스타 클렌징티슈 46매 비페스타 클렌징티슈 세럼 모이스트 46매입, 1개 세럼 모이스트 46매 · 10매당 1,941원 · 캡형 8,930원 뷰티·건강"><div class="img-wrap"><img src="thumbs/p31.jpg" alt="비페스타 클렌징티슈 46매" loading="lazy"></div><div class="badges"><span class="badge badge-cat">뷰티·건강</span><span class="badge badge-price">10매당 1,941원</span></div><div class="card-title">31. 비페스타 클렌징티슈 46매</div><div class="card-sub">세럼 모이스트 46매</div></a>
+      <a class="card" href="https://link.coupang.com/a/jGpLO5AZ8S" target="_blank" rel="noopener noreferrer" data-cat="monitor" data-num="30" data-q="30 로지텍 g502 x lightspeed 로지텍 g502 x lightspeed 무선 게이밍 마우스 mr0089, 화이트 무선 게이밍 마우스 · 102g · hero 25k · 13개 프로그래밍 컨트롤 · lightforce 광축 · 무한휠 · 최대 140시간 · usb-c · 정가 199,000원→117,810원 · 2026-12-22 15시 편 게시 117,810원 모니터·pc"><div class="img-wrap"><img src="thumbs/p30.jpg" alt="로지텍 G502 X LIGHTSPEED" loading="lazy"></div><div class="badges"><span class="badge badge-cat">모니터·PC</span></div><div class="card-title">30. 로지텍 G502 X LIGHTSPEED</div><div class="card-sub">무선 게이밍 마우스</div></a>
+      <a class="card" href="https://link.coupang.com/a/jEGc9TozU4" target="_blank" rel="noopener noreferrer" data-cat="apple" data-num="29" data-q="29 스피디 보조배터리 10000 스피디 슬림 듀얼 10000 보조배터리 + c타입 케이블, bnd-2pcppb100a, 블랙 보조배터리 + c타입 케이블 포함 · 10000mah · 33,000원→8,990원 · 2026-12-22 09시 편 게시 8,990원 애플·디지털"><div class="img-wrap"><img src="thumbs/p29.jpg" alt="스피디 보조배터리 10000" loading="lazy"></div><div class="badges"><span class="badge badge-cat">애플·디지털</span></div><div class="card-title">29. 스피디 보조배터리 10000</div><div class="card-sub">보조배터리 + C타입 케이블 포함</div></a>
+      <a class="card" href="https://link.coupang.com/a/jEYciCXQo8" target="_blank" rel="noopener noreferrer" data-cat="apple" data-num="28" data-q="28 소니 wh-ch720n 노이즈캔슬링 소니 가벼운 노이즈 캔슬링 헤드폰, wh-ch720n, 블랙, 50시간, 멀티단자 소니 노캔 헤드폰 · 192g · nc 35h/50h · 10분 충전 4.5h · 멀티포인트 · 정가 199,000원→130,660원 130,660원 애플·디지털"><div class="img-wrap"><img src="thumbs/p28.jpg" alt="소니 WH-CH720N 노이즈캔슬링" loading="lazy"></div><div class="badges"><span class="badge badge-cat">애플·디지털</span></div><div class="card-title">28. 소니 WH-CH720N 노이즈캔슬링</div><div class="card-sub">소니 노캔 헤드폰</div></a>
+      <a class="card" href="https://link.coupang.com/a/jGPqGI0ygS" target="_blank" rel="noopener noreferrer" data-cat="cartool" data-num="27" data-q="27 소낙스 유리용 자동차 타월 소낙스 마이크로화이버 유리용 자동차 타월, 1개 60×40cm · 3중 멀티레이어 · 양면 사용 · 국내 제조 · 정가 6,590원→5,500원 · 2026-12-22 21시 편 게시 5,500원 자동차·공구"><div class="img-wrap"><img src="thumbs/p27.jpg" alt="소낙스 유리용 자동차 타월" loading="lazy"></div><div class="badges"><span class="badge badge-cat">자동차·공구</span></div><div class="card-title">27. 소낙스 유리용 자동차 타월</div><div class="card-sub">60×40cm</div></a>
+      <a class="card" href="https://link.coupang.com/a/jEGi2BdkHc" target="_blank" rel="noopener noreferrer" data-cat="cartool" data-num="26" data-q="26 소낙스 차량 실내클리너 소낙스 차량 실내클리너, 500ml, 1개 sonax 차량용 · 19,300원→13,040원 13,040원 자동차·공구"><div class="img-wrap"><img src="thumbs/p26.jpg" alt="소낙스 차량 실내클리너" loading="lazy"></div><div class="badges"><span class="badge badge-cat">자동차·공구</span></div><div class="card-title">26. 소낙스 차량 실내클리너</div><div class="card-sub">SONAX 차량용</div></a>
+      <a class="card" href="https://link.coupang.com/a/jEGC3VDwZM" target="_blank" rel="noopener noreferrer" data-cat="cartool" data-num="25" data-q="25 소낙스 익스트림 광택왁스 소낙스 익스트림 세라믹 울트라 슬릭 디테일러 광택왁스, 750ml, 1개 sonax 차량용 · 세라믹 디테일러 광택왁스 · 29,000원→21,750원 21,750원 자동차·공구"><div class="img-wrap"><img src="thumbs/p25.jpg" alt="소낙스 익스트림 광택왁스" loading="lazy"></div><div class="badges"><span class="badge badge-cat">자동차·공구</span></div><div class="card-title">25. 소낙스 익스트림 광택왁스</div><div class="card-sub">SONAX 차량용</div></a>
+      <a class="card" href="https://link.coupang.com/a/jEscs5PxHE" target="_blank" rel="noopener noreferrer" data-cat="cartool" data-num="24" data-q="24 소낙스 워셔액 아이스 프레쉬 소낙스 워셔액 더 뷰 아이스 프레쉬 2l × 1개 sonax 차량용 · 겨울용 워셔액 · 100ml당 357원 7,130원 자동차·공구"><div class="img-wrap"><img src="thumbs/p24.jpg" alt="소낙스 워셔액 아이스 프레쉬" loading="lazy"></div><div class="badges"><span class="badge badge-cat">자동차·공구</span><span class="badge badge-price">100ml당 357원</span></div><div class="card-title">24. 소낙스 워셔액 아이스 프레쉬</div><div class="card-sub">SONAX 차량용</div></a>
+      <a class="card" href="https://link.coupang.com/a/jEGkOszUI0" target="_blank" rel="noopener noreferrer" data-cat="cartool" data-num="23" data-q="23 스탠맨 충전 전동드라이버 스탠맨 c타입충전 리튬이온 전동 드라이버, 1개 c타입 충전 리튬이온 전동 드라이버 · 33,900원→18,800원 18,800원 자동차·공구"><div class="img-wrap"><img src="thumbs/p23.jpg" alt="스탠맨 충전 전동드라이버" loading="lazy"></div><div class="badges"><span class="badge badge-cat">자동차·공구</span></div><div class="card-title">23. 스탠맨 충전 전동드라이버</div><div class="card-sub">C타입 충전 리튬이온 전동 드라이버</div></a>
+      <a class="card" href="https://link.coupang.com/a/jEGmUHX1EG" target="_blank" rel="noopener noreferrer" data-cat="cartool" data-num="22" data-q="22 스탠맨 복스알 소켓렌치 스탠맨 복스알 소켓렌치 46종 세트 검정색, 1세트 46종 복스알 소켓렌치 세트 12,500원 자동차·공구"><div class="img-wrap"><img src="thumbs/p22.jpg" alt="스탠맨 복스알 소켓렌치" loading="lazy"></div><div class="badges"><span class="badge badge-cat">자동차·공구</span></div><div class="card-title">22. 스탠맨 복스알 소켓렌치</div><div class="card-sub">46종 복스알 소켓렌치 세트</div></a>
+      <a class="card" href="https://link.coupang.com/a/jDCSeUXVka" target="_blank" rel="noopener noreferrer" data-cat="cartool" data-num="21" data-q="21 보쉬 gsb 120-li 해머드릴 보쉬 충전 임팩 전동드릴 액세사리 12p 콘크리트 전동드라이버 해머드릴세트 gsb 120-li(1b), 1세트 액세서리 12p · 10.8v · 30n·m · 1.1kg 121,890원 자동차·공구"><div class="img-wrap"><img src="thumbs/p21.jpg" alt="보쉬 GSB 120-LI 해머드릴" loading="lazy"></div><div class="badges"><span class="badge badge-cat">자동차·공구</span></div><div class="card-title">21. 보쉬 GSB 120-LI 해머드릴</div><div class="card-sub">액세서리 12p</div></a>
+      <a class="card" href="https://link.coupang.com/a/jEGo7OvrWK" target="_blank" rel="noopener noreferrer" data-cat="living" data-num="20" data-q="20 코멧 모던 슬림서랍장 3단 코멧 국내생산 모던 슬림서랍장, 화이트, 3단 국내생산 · 화이트 3단 · 26,000원→13,970원 13,970원 생활용품"><div class="img-wrap"><img src="thumbs/p20.jpg" alt="코멧 모던 슬림서랍장 3단" loading="lazy"></div><div class="badges"><span class="badge badge-cat">생활용품</span></div><div class="card-title">20. 코멧 모던 슬림서랍장 3단</div><div class="card-sub">국내생산</div></a>
+      <a class="card" href="https://link.coupang.com/a/jEGq5DaoDs" target="_blank" rel="noopener noreferrer" data-cat="living" data-num="19" data-q="19 엠비코 팬트리 리빙박스 4개 엠비코 국내산 다용도 팬트리 리빙박스 m, 화이트, 4개 국내산 · m 화이트 4개 · 1개당 2,975원 11,900원 생활용품"><div class="img-wrap"><img src="thumbs/p19.jpg" alt="엠비코 팬트리 리빙박스 4개" loading="lazy"></div><div class="badges"><span class="badge badge-cat">생활용품</span><span class="badge badge-price">1개당 2,975원</span></div><div class="card-title">19. 엠비코 팬트리 리빙박스 4개</div><div class="card-sub">11,900원</div></a>
+      <a class="card" href="https://link.coupang.com/a/jEGtbOwkfY" target="_blank" rel="noopener noreferrer" data-cat="winter" data-num="18" data-q="18 k2 세이프티 넥 게이터 케이투세이프티 베이직 넥 게이터, 네이비, 1개 k2 세이프티 · 네이비 · 17,500원→10,190원 10,190원 겨울용품"><div class="img-wrap"><img src="thumbs/p18.jpg" alt="K2 세이프티 넥 게이터" loading="lazy"></div><div class="badges"><span class="badge badge-cat">겨울용품</span></div><div class="card-title">18. K2 세이프티 넥 게이터</div><div class="card-sub">K2 세이프티</div></a>
+      <a class="card" href="https://link.coupang.com/a/jEGu0zwWOW" target="_blank" rel="noopener noreferrer" data-cat="winter" data-num="17" data-q="17 비안 방한 넥워머 2개 비안 동계 안감 털 방한 남성넥워머, 블랙, 2개 기모 안감 · 블랙 2개 · 1개당 2,800원 5,600원 겨울용품"><div class="img-wrap"><img src="thumbs/p17.jpg" alt="비안 방한 넥워머 2개" loading="lazy"></div><div class="badges"><span class="badge badge-cat">겨울용품</span><span class="badge badge-price">1개당 2,800원</span></div><div class="card-title">17. 비안 방한 넥워머 2개</div><div class="card-sub">기모 안감</div></a>
+      <a class="card" href="https://link.coupang.com/a/jBDR6V6dye" target="_blank" rel="noopener noreferrer" data-cat="winter" data-num="16" data-q="16 하루온 군인핫팩 160g 30개 하루온 군인핫팩 포켓용 대용량 핫팩 160g, 30개 개당 422원 · 최대 20시간 · 최고 70°c 12,660원 겨울용품"><div class="img-wrap"><img src="thumbs/p16.jpg" alt="하루온 군인핫팩 160g 30개" loading="lazy"></div><div class="badges"><span class="badge badge-cat">겨울용품</span><span class="badge badge-price">개당 422원</span></div><div class="card-title">16. 하루온 군인핫팩 160g 30개</div><div class="card-sub">개당 422원</div></a>
+      <a class="card" href="https://link.coupang.com/a/jEZYnuZz8m" target="_blank" rel="noopener noreferrer" data-cat="food" data-num="15" data-q="15 마당발 배추김치 10kg [로켓프레시] 마당발 배추김치, 10kg, 1개 로켓프레시 · 10kg 1개 · 100g당 190원 19,000원 식품"><div class="img-wrap"><img src="thumbs/p15.jpg" alt="마당발 배추김치 10kg" loading="lazy"></div><div class="badges"><span class="badge badge-cat">식품</span><span class="badge badge-price">100g당 190원</span></div><div class="card-title">15. 마당발 배추김치 10kg</div><div class="card-sub">19,000원</div></a>
+      <a class="card" href="https://link.coupang.com/a/jEGy6PFKPQ" target="_blank" rel="noopener noreferrer" data-cat="food" data-num="14" data-q="14 워너빈 시그니처 원두 1kg 워너빈 시그니쳐 블렌딩 원두 로스팅 홀빈, 1kg, 1개 홀빈 1kg · 10g당 193원 · 와우 18,330원 19,300원 식품"><div class="img-wrap"><img src="thumbs/p14.jpg" alt="워너빈 시그니처 원두 1kg" loading="lazy"></div><div class="badges"><span class="badge badge-cat">식품</span><span class="badge badge-price">10g당 193원</span></div><div class="card-title">14. 워너빈 시그니처 원두 1kg</div><div class="card-sub">홀빈 1kg</div></a>
+      <a class="card" href="https://link.coupang.com/a/jBgkJaXLlR" target="_blank" rel="noopener noreferrer" data-cat="food" data-num="13" data-q="13 제주 감귤 5kg 대과 귤로장생 당도선별 10brix 감귤 5kg(대과) 1박스 100g당 276원 · 귤로장생 10brix 13,800원 식품"><div class="img-wrap"><img src="thumbs/p13.jpg" alt="제주 감귤 5kg 대과" loading="lazy"></div><div class="badges"><span class="badge badge-cat">식품</span><span class="badge badge-price">100g당 276원</span></div><div class="card-title">13. 제주 감귤 5kg 대과</div><div class="card-sub">100g당 276원</div></a>
+      <a class="card" href="https://link.coupang.com/a/jCTVvN2qse" target="_blank" rel="noopener noreferrer" data-cat="food" data-num="12" data-q="12 설향 딸기 대과 500g 설향 딸기 대과, 500g, 1개 리뷰 약 17만 5천 건 · 100g당 1,998원 9,990원 식품"><div class="img-wrap"><img src="thumbs/p12.jpg" alt="설향 딸기 대과 500g" loading="lazy"></div><div class="badges"><span class="badge badge-cat">식품</span><span class="badge badge-price">100g당 1,998원</span></div><div class="card-title">12. 설향 딸기 대과 500g</div><div class="card-sub">리뷰 약 17만 5천 건</div></a>
+      <a class="card" href="https://link.coupang.com/a/jDiMuGeVj4" target="_blank" rel="noopener noreferrer" data-cat="food" data-num="11" data-q="11 진주햄 천하스틱 3봉 진주햄 천하스틱 오리지날 448g, 3개 448g×3봉(48개입) · 1봉 4,370원 13,110원 식품"><div class="img-wrap"><img src="thumbs/p11.jpg" alt="진주햄 천하스틱 3봉" loading="lazy"></div><div class="badges"><span class="badge badge-cat">식품</span><span class="badge badge-price">1봉 4,370원</span></div><div class="card-title">11. 진주햄 천하스틱 3봉</div><div class="card-sub">448g×3봉(48개입)</div></a>
+      <a class="card" href="https://link.coupang.com/a/jBm2wvWFd6" target="_blank" rel="noopener noreferrer" data-cat="food" data-num="10" data-q="10 삼립 미니약과 1kg 삼립 미니약과 1kg, 1개 10g당 76원 7,600원 식품"><div class="img-wrap"><img src="thumbs/p10.jpg" alt="삼립 미니약과 1kg" loading="lazy"></div><div class="badges"><span class="badge badge-cat">식품</span><span class="badge badge-price">10g당 76원</span></div><div class="card-title">10. 삼립 미니약과 1kg</div><div class="card-sub">10g당 76원</div></a>
+      <a class="card" href="https://link.coupang.com/a/jHR02UJmMu" target="_blank" rel="noopener noreferrer" data-cat="beauty" data-num="9" data-q="9 브라운 시리즈 7 세척 스테이션 braun 시리즈 7 전기면도기 + 세척 충전 스테이션 세트, 72-c7500cc 골드 전기면도기 + 세척·충전 스테이션 세트 · 360° 플렉스 헤드 · 3중 면도 시스템 · 60분 사용·5분 급속충전 · 건습식 방수 · 정가 175,198원→149,450원 · 2026-12-23 12시 편 게시 149,450원 뷰티·건강"><div class="img-wrap"><img src="thumbs/p09.jpg" alt="브라운 시리즈 7 세척 스테이션" loading="lazy"></div><div class="badges"><span class="badge badge-cat">뷰티·건강</span></div><div class="card-title">9. 브라운 시리즈 7 세척 스테이션</div><div class="card-sub">전기면도기 + 세척</div></a>
+      <a class="card" href="https://link.coupang.com/a/jGxXKiH5Vc" target="_blank" rel="noopener noreferrer" data-cat="apple" data-num="8" data-q="8 폴드8 울트라 자급제 256gb 삼성전자 갤럭시 z 폴드8 울트라 자급제 sm-f976n 바이올렛 쉐도우 256gb 바이올렛 쉐도우 256gb · 8.0형 메인·6.5형 커버 · 2억 화소 트리플 · 215g·4.1mm · 5,000mah · 정가 2,577,300원→2,422,600원 · 리뷰 1,408건 · 2026-12-22 x·인스타 게시 2,422,600원 애플·디지털"><div class="img-wrap"><img src="thumbs/p08.jpg" alt="폴드8 울트라 자급제 256GB" loading="lazy"></div><div class="badges"><span class="badge badge-cat">애플·디지털</span></div><div class="card-title">8. 폴드8 울트라 자급제 256GB</div><div class="card-sub">바이올렛 쉐도우 256GB</div></a>
+      <a class="card" href="https://link.coupang.com/a/jGxTWrVA2S" target="_blank" rel="noopener noreferrer" data-cat="apple" data-num="7" data-q="7 폴드8 자급제 256gb 삼성전자 갤럭시 z 폴드8 자급제 sm-f971n 라벤더 256gb 라벤더 256gb · 7.6형 4:3 메인·5.5형 커버 · 201g·4.5mm · 4,800mah · 정가 2,278,100원→2,141,400원 · 리뷰 7,168건 · 2026-12-22 x·인스타 게시 2,141,400원 애플·디지털"><div class="img-wrap"><img src="thumbs/p07.jpg" alt="폴드8 자급제 256GB" loading="lazy"></div><div class="badges"><span class="badge badge-cat">애플·디지털</span></div><div class="card-title">7. 폴드8 자급제 256GB</div><div class="card-sub">라벤더 256GB</div></a>
+      <a class="card" href="https://link.coupang.com/a/jGxV1fg4fQ" target="_blank" rel="noopener noreferrer" data-cat="apple" data-num="6" data-q="6 플립8 자급제 256gb 삼성전자 갤럭시 z 플립8 자급제 sm-f776n 크림 256gb 크림 256gb · 6.9형 메인·4.1형 커버 · 180g·6.1mm · 4,300mah · 정가 1,683,000원→1,582,000원 · 리뷰·평점 미확인(생략) · 2026-12-22 x·인스타 게시 1,582,000원 애플·디지털"><div class="img-wrap"><img src="thumbs/p06.jpg" alt="플립8 자급제 256GB" loading="lazy"></div><div class="badges"><span class="badge badge-cat">애플·디지털</span></div><div class="card-title">6. 플립8 자급제 256GB</div><div class="card-sub">크림 256GB</div></a>
+      <a class="card" href="https://link.coupang.com/a/jCWYdGT9QO" target="_blank" rel="noopener noreferrer" data-cat="apple" data-num="5" data-q="5 갤럭시 a37 자급제 128gb 삼성전자 갤럭시 a37 자급제 sm-a376n 어썸라벤더 128gb 어썸라벤더 128gb · 리뷰 550+ 522,900원 애플·디지털"><div class="img-wrap"><img src="thumbs/p05.jpg" alt="갤럭시 A37 자급제 128GB" loading="lazy"></div><div class="badges"><span class="badge badge-cat">애플·디지털</span></div><div class="card-title">5. 갤럭시 A37 자급제 128GB</div><div class="card-sub">어썸라벤더 128GB</div></a>
+      <a class="card" href="https://link.coupang.com/a/jBxt3Azec8" target="_blank" rel="noopener noreferrer" data-cat="apple" data-num="4" data-q="4 앤커 리버티4 프로 (anc) 앤커 사운드코어 리버티4 프로 노이즈캔슬링 블루투스 이어폰, 블랙, a3954 anc 블랙 a3954 117,900원 애플·디지털"><div class="img-wrap"><img src="thumbs/p04.jpg" alt="앤커 리버티4 프로 (ANC)" loading="lazy"></div><div class="badges"><span class="badge badge-cat">애플·디지털</span></div><div class="card-title">4. 앤커 리버티4 프로 (ANC)</div><div class="card-sub">ANC 블랙 A3954</div></a>
+      <a class="card" href="https://link.coupang.com/a/jz7QZwjhe0" target="_blank" rel="noopener noreferrer" data-cat="beauty" data-num="3" data-q="3 세타필 로션 591ml 세타필 모이스춰라이징 로션 591ml, 1개 100ml당 1,966원 · 정가 24,500원 11,620원 뷰티·건강"><div class="img-wrap"><img src="thumbs/p03.jpg" alt="세타필 로션 591ml" loading="lazy"></div><div class="badges"><span class="badge badge-cat">뷰티·건강</span><span class="badge badge-price">100ml당 1,966원</span></div><div class="card-title">3. 세타필 로션 591ml</div><div class="card-sub">100ml당 1,966원</div></a>
+      <a class="card" href="https://link.coupang.com/a/jBm0SH8lrg" target="_blank" rel="noopener noreferrer" data-cat="living" data-num="2" data-q="2 스너글 섬유탈취제 150ml 3개 스너글 섬유탈취제 스파클링 시트러스 본품, 150ml, 3개 스파클링 시트러스 150ml×3 · 100ml당 2,027원 9,120원 생활용품"><div class="img-wrap"><img src="thumbs/p02.jpg" alt="스너글 섬유탈취제 150ml 3개" loading="lazy"></div><div class="badges"><span class="badge badge-cat">생활용품</span><span class="badge badge-price">100ml당 2,027원</span></div><div class="card-title">2. 스너글 섬유탈취제 150ml 3개</div><div class="card-sub">스파클링 시트러스 150ml×3</div></a>
+      <a class="card" href="https://link.coupang.com/a/jBMXmitTk4" target="_blank" rel="noopener noreferrer" data-cat="living" data-num="1" data-q="1 슈퍼카미트 쿠션 슬리퍼 슈퍼카미트 남성용 경량 소프트 쿠션 슬리퍼 ss2009 경량 소프트 쿠션 슬리퍼 9,900원 생활용품"><div class="img-wrap"><img src="thumbs/p01.jpg" alt="슈퍼카미트 쿠션 슬리퍼" loading="lazy"></div><div class="badges"><span class="badge badge-cat">생활용품</span></div><div class="card-title">1. 슈퍼카미트 쿠션 슬리퍼</div><div class="card-sub">경량 소프트 쿠션 슬리퍼</div></a>
     </div>
     <div class="empty" id="empty">일치하는 상품이 없어요. 번호나 다른 검색어로 찾아 보세요!</div>
 
     <div class="footer">
-      이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>
-      2027-01-01 업데이트 · 총 68개 상품
+      2027-01-02 업데이트 · 총 68개 상품
     </div>
   </div>
 
@@ -325,6 +366,7 @@
   const clearBtn = document.getElementById("clearBtn");
   const chips = Array.from(document.querySelectorAll(".chip"));
   const cards = Array.from(document.querySelectorAll(".card"));
+  const picks = document.getElementById("picks");
   const empty = document.getElementById("empty");
   const countShown = document.getElementById("countShown");
   let activeCat = "all";
@@ -332,16 +374,22 @@
   function applyFilter() {
     const raw = (qInput.value || "").trim().toLowerCase();
     clearBtn.style.display = raw ? "inline-block" : "none";
+    const isNum = /^[0-9]+$/.test(raw);
+    const numHit = isNum && cards.some(c => c.dataset.num === raw);
     let shown = 0;
     for (const c of cards) {
       const catOk = activeCat === "all" || c.dataset.cat === activeCat;
-      const qOk = !raw || c.dataset.q.includes(raw) || c.dataset.num === raw;
+      let qOk;
+      if (!raw) qOk = true;
+      else if (numHit) qOk = c.dataset.num === raw || c.dataset.q.includes(raw) && !isNum;
+      else qOk = c.dataset.q.includes(raw);
       const show = catOk && qOk;
       c.classList.toggle("hidden", !show);
       if (show) shown++;
     }
     countShown.textContent = shown;
     empty.style.display = shown === 0 ? "block" : "none";
+    picks.style.display = (activeCat === "all" && !raw) ? "block" : "none";
   }
 
   qInput.addEventListener("input", applyFilter);
