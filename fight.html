@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>싸울 때의 나는? · 연애 심리테스트</title>
+<meta name="description" content="연인과 살짝 다퉜을 때 가장 먼저 하는 행동은? 한 줄 별명과 찰떡 궁합 유형을 바로 확인해 보세요!" />
+<meta property="og:title" content="싸울 때의 나는? · 연애 심리테스트" />
+<meta property="og:description" content="내 연애 싸움 유형 + 잘 맞는/안 맞는 궁합 퍼센트 바로 보기" />
+<style>
+  :root {
+    --bg1: #f5f3ff;
+    --bg2: #fff5f7;
+    --card: #ffffff;
+    --ink: #1f1d2b;
+    --sub: #6b657d;
+    --accent: #7c3aed;
+    --accent2: #ec4899;
+    --accent-soft: #f3e8ff;
+    --border: #e9dff7;
+    --shadow: 0 12px 32px rgba(124, 58, 237, 0.10);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    background: linear-gradient(160deg, var(--bg1) 0%, var(--bg2) 100%);
+    color: var(--ink);
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 28px 16px 48px;
+  }
+  .wrap { width: 100%; max-width: 440px; }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 12.5px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-size: 27px;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+    font-weight: 800;
+    margin-bottom: 10px;
+    word-break: keep-all;
+  }
+  .lead {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--sub);
+    margin-bottom: 22px;
+    word-break: keep-all;
+  }
+  .choices { display: grid; gap: 11px; }
+  .choice-btn {
+    width: 100%;
+    text-align: left;
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 18px;
+    padding: 15px 16px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(31, 29, 43, 0.04);
+    transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+  }
+  .choice-btn:hover { border-color: var(--accent); box-shadow: var(--shadow); transform: translateY(-1px); }
+  .choice-btn:active { transform: scale(0.985); }
+  .choice-emoji {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: var(--accent-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .choice-key { font-size: 11.5px; font-weight: 800; color: var(--accent); letter-spacing: 0.03em; }
+  .choice-title { font-size: 15.5px; font-weight: 700; color: var(--ink); line-height: 1.35; word-break: keep-all; }
+
+  .result-card {
+    display: none;
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 26px;
+    padding: 24px 20px 20px;
+    box-shadow: var(--shadow);
+    animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .result-card.show { display: block; }
+  @keyframes popIn {
+    from { opacity: 0; transform: translateY(10px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .capture-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .res-tag {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 5px 11px;
+    border-radius: 999px;
+  }
+  .res-code { font-size: 11.5px; font-weight: 700; color: #9c94b0; }
+  .res-emoji { font-size: 48px; margin-bottom: 8px; }
+  .res-nick {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--accent2);
+    margin-bottom: 4px;
+  }
+  .res-title {
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+    margin-bottom: 12px;
+    word-break: keep-all;
+  }
+  .res-desc {
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: #363145;
+    margin-bottom: 18px;
+    word-break: keep-all;
+  }
+  .gauges {
+    background: #faf7ff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    display: grid;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .g-row { display: grid; gap: 5px; }
+  .g-top { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; color: #433c59; }
+  .g-bar { height: 9px; background: #ede6f9; border-radius: 999px; overflow: hidden; }
+  .g-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent) 0%, var(--accent2) 100%); width: 0%; transition: width 0.55s ease; }
+
+  .match-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .match-box {
+    border-radius: 15px;
+    padding: 12px;
+    border: 1px solid var(--border);
+  }
+  .match-box.good { background: #fdf2f8; border-color: #fbcfe8; }
+  .match-box.bad { background: #f5f3ff; border-color: #ddd6fe; }
+  .m-label { font-size: 11px; font-weight: 800; color: var(--sub); margin-bottom: 4px; }
+  .m-name { font-size: 13.5px; font-weight: 800; color: var(--ink); margin-bottom: 2px; word-break: keep-all; }
+  .m-pct { font-size: 12px; font-weight: 800; color: var(--accent2); }
+  .match-box.bad .m-pct { color: var(--accent); }
+
+  .tip {
+    background: #f8f6fc;
+    border-radius: 13px;
+    padding: 12px 13px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #4b445f;
+    margin-bottom: 16px;
+    word-break: keep-all;
+  }
+  .tip strong { color: var(--accent); }
+
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .btn {
+    border: none;
+    border-radius: 14px;
+    padding: 13px 12px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.12s ease;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary {
+    background: linear-gradient(90deg, var(--accent) 0%, var(--accent2) 100%);
+    color: #fff;
+    grid-column: span 2;
+  }
+  .btn-sub { background: #f2edf9; color: var(--ink); }
+  .btn-x { background: #18181b; color: #fff; }
+  .disclaimer {
+    margin-top: 12px;
+    text-align: center;
+    font-size: 11.5px;
+    color: #9b93ad;
+  }
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%) translateY(16px);
+    background: rgba(24, 24, 27, 0.92);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  footer { margin-top: 22px; text-align: center; font-size: 12px; color: #9b93ad; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div id="quizView">
+      <div class="badge">💜 연애 심리테스트</div>
+      <h1>싸울 때의 나는 어떤 유형?</h1>
+      <p class="lead">좋아하는 사람과 사소한 일로 서운해졌을 때,<br><strong>가장 먼저 나오는 내 반응</strong> 하나만 눌러 보세요!</p>
+      <div class="choices">
+        <button class="choice-btn" onclick="showResult('A')">
+          <div class="choice-emoji">🧊</div>
+          <div>
+            <div class="choice-key">TYPE A</div>
+            <div class="choice-title">일단 말수가 줄고 혼자 생각부터 정리한다</div>
+          </div>
+        </button>
+        <button class="choice-btn" onclick="showResult('B')">
+          <div class="choice-emoji">🔥</div>
+          <div>
+            <div class="choice-key">TYPE B</div>
+            <div class="choice-title">참다 못해 바로 "지금 얘기하자" 하고 푼다</div>
+          </div>
+        </button>
+        <button class="choice-btn" onclick="showResult('C')">
+          <div class="choice-emoji">🥺</div>
+          <div>
+            <div class="choice-key">TYPE C</div>
+            <div class="choice-title">서운한 티가 얼굴·말투에 바로 다 티 난다</div>
+          </div>
+        </button>
+        <button class="choice-btn" onclick="showResult('D')">
+          <div class="choice-emoji">📝</div>
+          <div>
+            <div class="choice-key">TYPE D</div>
+            <div class="choice-title">말 대신 장문 카톡으로 차근차근 적어 보낸다</div>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <div id="resultView" class="result-card">
+      <div class="capture-head">
+        <span class="res-tag" id="resTag"></span>
+        <span class="res-code">싸울 때의 나</span>
+      </div>
+      <div class="res-emoji" id="resEmoji"></div>
+      <div class="res-nick" id="resNick"></div>
+      <h2 class="res-title" id="resTitle"></h2>
+      <p class="res-desc" id="resDesc"></p>
+
+      <div class="gauges">
+        <div class="g-row">
+          <div class="g-top"><span>속마음 표현력</span><span id="g1Val"></span></div>
+          <div class="g-bar"><div class="g-fill" id="g1Bar"></div></div>
+        </div>
+        <div class="g-row">
+          <div class="g-top"><span>화해 속도</span><span id="g2Val"></span></div>
+          <div class="g-bar"><div class="g-fill" id="g2Bar"></div></div>
+        </div>
+        <div class="g-row">
+          <div class="g-top"><span>눈치·공감 지수</span><span id="g3Val"></span></div>
+          <div class="g-bar"><div class="g-fill" id="g3Bar"></div></div>
+        </div>
+      </div>
+
+      <div class="match-grid">
+        <div class="match-box good">
+          <div class="m-label">💘 찰떡 궁합</div>
+          <div class="m-name" id="mGoodName"></div>
+          <div class="m-pct" id="mGoodPct"></div>
+        </div>
+        <div class="match-box bad">
+          <div class="m-label">⚡ 주의 궁합</div>
+          <div class="m-name" id="mBadName"></div>
+          <div class="m-pct" id="mBadPct"></div>
+        </div>
+      </div>
+
+      <div class="tip"><strong>화해 팁:</strong> <span id="resTip"></span></div>
+
+      <div class="actions">
+        <button class="btn btn-primary" onclick="resetQuiz()">🔄 다시 테스트하기</button>
+        <button class="btn btn-sub" onclick="copyResult()">📋 결과 복사</button>
+        <button class="btn btn-x" onclick="shareX()">𝕏 친구에게 보내기</button>
+      </div>
+      <div class="disclaimer">재미로 보는 가벼운 연애 테스트예요 · 개인정보는 받지 않습니다</div>
+    </div>
+
+    <footer>캡처해서 연인·친구랑 비교해 보세요</footer>
+  </div>
+  <div class="toast" id="toast">결과를 복사했어요!</div>
+
+<script>
+const RESULTS = {
+  A: {
+    tag: "TYPE A",
+    emoji: "🧊",
+    nick: "“머릿속 정리 끝날 때까지 잠시 멈춤”",
+    title: "조용한 냉각기형",
+    desc: "감정이 올라올 때 말실수하기 싫어서 먼저 입을 닫는 편이에요. 차가워 보이지만 사실 누구보다 관계를 망치고 싶지 않아 조심하는 타입!",
+    g1: 32, g2: 54, g3: 86,
+    goodName: "장문 정리러형 (D)", goodPct: "궁합 94%",
+    badName: "직진 해결사형 (B)", badPct: "궁합 41%",
+    tip: "말 없이 사라지기보다 “30분만 정리하고 얘기할게” 한마디만 남겨 주면 오해가 절반 이하로 줄어요."
+  },
+  B: {
+    tag: "TYPE B",
+    emoji: "🔥",
+    nick: "“묵히면 병나, 오늘 안에 끝장 화해”",
+    title: "직진 해결사형",
+    desc: "어색한 공기 자체를 오래 못 견뎌서 그 자리에서 바로 풀고 싶어 해요. 뒤끝은 거의 없는데, 상대가 정리할 시간이 필요하다면 잠깐 기다려 주는 게 핵심!",
+    g1: 95, g2: 92, g3: 68,
+    goodName: "솔직 티나는형 (C)", goodPct: "궁합 91%",
+    badName: "조용한 냉각기형 (A)", badPct: "궁합 41%",
+    tip: "상대의 침묵을 무시로 오해하지 말고, “지금 당장 말하기 힘들면 저녁에 얘기할까?”로 속도를 맞춰 보세요."
+  },
+  C: {
+    tag: "TYPE C",
+    emoji: "🥺",
+    nick: "“괜찮다고 했는데 얼굴에 다 써 있음”",
+    title: "솔직 티나는형",
+    desc: "마음이 여리고 애정이 큰 만큼 서운함도 숨기기 어려워요. 사실 길게 싸우고 싶은 게 아니라 “속상했지?” 하고 먼저 안아 주길 바라는 타입!",
+    g1: 88, g2: 79, g3: 94,
+    goodName: "직진 해결사형 (B)", goodPct: "궁합 91%",
+    badName: "장문 정리러형 (D)", badPct: "궁합 52%",
+    tip: "상대가 내 눈치를 다 못 읽을 땐 “난 사실 이 말에 좀 속상했어” 하고 딱 한 문장만 말해 주세요."
+  },
+  D: {
+    tag: "TYPE D",
+    emoji: "📝",
+    nick: "“말하면 엉켜서 카톡으로 논리 완성”",
+    title: "장문 정리러형",
+    desc: "직접 말하면 감정에 휩쓸릴까 봐 차분하게 글로 풀어 전하는 편이에요. 진심이 깊고 오해를 싫어해서, 서로 존중하며 오래 가는 연애에 강해요!",
+    g1: 72, g2: 66, g3: 89,
+    goodName: "조용한 냉각기형 (A)", goodPct: "궁합 94%",
+    badName: "솔직 티나는형 (C)", badPct: "궁합 52%",
+    tip: "글이 너무 길어지면 상대가 부담스러워할 수 있으니, 첫 줄에 결론(“미안해/잘 풀고 싶어”)을 먼저 적어 보세요."
+  }
+};
+
+let currentKey = null;
+
+function showResult(key) {
+  currentKey = key;
+  const r = RESULTS[key];
+  document.getElementById("resTag").textContent = r.tag;
+  document.getElementById("resEmoji").textContent = r.emoji;
+  document.getElementById("resNick").textContent = r.nick;
+  document.getElementById("resTitle").textContent = r.title;
+  document.getElementById("resDesc").textContent = r.desc;
+  document.getElementById("g1Val").textContent = r.g1 + "%";
+  document.getElementById("g2Val").textContent = r.g2 + "%";
+  document.getElementById("g3Val").textContent = r.g3 + "%";
+  document.getElementById("mGoodName").textContent = r.goodName;
+  document.getElementById("mGoodPct").textContent = r.goodPct;
+  document.getElementById("mBadName").textContent = r.badName;
+  document.getElementById("mBadPct").textContent = r.badPct;
+  document.getElementById("resTip").textContent = r.tip;
+
+  document.getElementById("quizView").style.display = "none";
+  document.getElementById("resultView").classList.add("show");
+  setTimeout(() => {
+    document.getElementById("g1Bar").style.width = r.g1 + "%";
+    document.getElementById("g2Bar").style.width = r.g2 + "%";
+    document.getElementById("g3Bar").style.width = r.g3 + "%";
+  }, 60);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function resetQuiz() {
+  currentKey = null;
+  document.getElementById("g1Bar").style.width = "0%";
+  document.getElementById("g2Bar").style.width = "0%";
+  document.getElementById("g3Bar").style.width = "0%";
+  document.getElementById("resultView").classList.remove("show");
+  document.getElementById("quizView").style.display = "block";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function getShareText() {
+  if (!currentKey) return "싸울 때의 나는 어떤 유형? 테스트해 보세요!";
+  const r = RESULTS[currentKey];
+  return `[싸울 때의 나 테스트] 나는 "${r.title}" ${r.emoji}\n${r.nick}\n찰떡 궁합: ${r.goodName} (${r.goodPct})\n${location.href}`;
+}
+
+function copyResult() {
+  navigator.clipboard.writeText(getShareText()).then(() => {
+    showToast("결과를 복사했어요!");
+  }).catch(() => {
+    showToast("길게 눌러 복사해 주세요");
+  });
+}
+
+function shareX() {
+  const url = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(getShareText());
+  window.open(url, "_blank", "noopener");
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 1800);
+}
+</script>
+</body>
+</html>
