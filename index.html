@@ -219,6 +219,19 @@
     white-space: nowrap;
   }
 
+  .recent-card.is-clicked,
+  .pick-card.is-clicked,
+  .card.is-clicked {
+    border: 2px solid #ff4d6d;
+    box-shadow: 0 0 0 3px rgba(255,77,109,.22), 0 6px 18px rgba(255,77,109,.18);
+    background: linear-gradient(180deg, #fff3f6 0%, #ffffff 48%);
+  }
+  .recent-card:hover,
+  .pick-card:hover,
+  .card:hover {
+    border-color: #ff9eb0;
+  }
+
   .top-btn {
     position: fixed;
     right: max(14px, calc((100vw - 540px) / 2 + 14px));
@@ -605,6 +618,18 @@
     recentRow.addEventListener("dragstart", (e) => e.preventDefault());
     updateRecentNav();
   }
+
+  // 클릭한 카드 예쁜 코랄 핑크 포인트 표시 (같은 번호 전체에 동기화)
+  function markClicked(num) {
+    document.querySelectorAll(".is-clicked").forEach(el => el.classList.remove("is-clicked"));
+    if (!num) return;
+    document.querySelectorAll('[data-num="' + num + '"]').forEach(el => el.classList.add("is-clicked"));
+  }
+  document.addEventListener("click", (e) => {
+    const card = e.target.closest(".recent-card, .pick-card, .card");
+    if (!card) return;
+    markClicked(card.dataset.num);
+  });
 </script>
 </body>
 </html>
