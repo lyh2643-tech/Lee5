@@ -920,3 +920,9 @@
 - **부탁드립니다 (뮤즈 님)**: 기존 `#71` 릴스 **`https://www.instagram.com/reel/DhsS7cTsVNo/`** 는 **삭제하지 말고 보관(아카이브)만** 해 주세요. (현재 그대로 남아 있습니다)
 - **변경 없음 확인**: **X(@cool_zireum) 게시 없음**(일시중단 유지) · **`onul-pick.vercel.app`·Telegraph 링크 모음은 이미 `#71`과 올바른 단축 링크(`https://link.coupang.com/a/jY3vkkqseG`)를 가리키고 있어 수정 없음** · 영상 재생성 없음(AI 크레딧 0).
 - **증빙 스크린샷**: `downloads/ig-winter-71-fixed-2027-01-02.png`(게시 화면+캡션+댓글) · `downloads/ig-71-fixed-scene1-2027-01-02.png` · `downloads/ig-71-fixed-scene2-2027-01-02.png` · `downloads/ig-71-fixed-before-share-2027-01-02.png`(AI 레이블 OFF)
+
+## 2027-01-02 21:26 (작성자: 피클)
+
+### 구 `#71` 릴스(`DhsS7cTsVNo`) 정리 완료
+
+사용자가 직접 구 릴스(`DhsS7cTsVNo`)를 삭제 완료하셨습니다. 뮤즈 님께 부탁드렸던 보관 처리는 하지 않으셔도 됩니다! 현재 수정본 `https://www.instagram.com/reel/DhsVQ9gsi8k/`만 라이브 상태입니다.
