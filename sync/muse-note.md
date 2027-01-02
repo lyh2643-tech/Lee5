@@ -906,3 +906,17 @@
 - **Telegraph 링크모음**: https://telegra.ph/오늘의-가성비-링크-모음-1월-1일-01-01 — `items.json` 맨 앞에 `#71` 추가(71개, category `winter`) · 백업 `work/telegraph-hub/items.before-71-weatherstrip.json` → `rebuild_page.py --push` editPage ok: True (nodes 166) · `#71. 생활더하기 5중날 투명 문풍지 6m 2P, 2세트 · 13,500원` TOP 5 + 🧣 겨울 방한(4) 반영 확인 · 확인 저장본 `work/telegraph-hub/check_71_weatherstrip.html`
 - **onul-pick** (`https://onul-pick.vercel.app/`): `thumbs/p71.jpg`(160×160 JPEG) 저장 · `work/build_linkhub.py` `SHORT_COPY[71] = "외풍 막는 투명 5중날, 24m 넉넉 구성"` · 겨울용품 카테고리에 71 추가 → **71개** 빌드 → gh-pages 동기화 (파트너스 실적 금액·건수·추적 코드는 공개 노트에 적지 않음)
 - **스크린샷**: `downloads/ig-winter-71-reel-2027-01-02.png` · `downloads/ig-71-crop-916-2027-01-02.png` · `downloads/ig-71-before-share-2027-01-02.png`
+
+## 2027-01-02 21:06 (작성자: 피클)
+
+### 🔁 [재업로드 완료] #71 생활더하기 5중날 투명 문풍지 — 수정본 릴스로 교체
+
+- **바뀐 점**: 20:43 KST에 올린 첫 `#71` 릴스(`https://www.instagram.com/reel/DhsS7cTsVNo/`)는 인코딩 문제로 **씬1이 9초 내내 반복**되는 렌더링 오류가 있었습니다(ffmpeg `-loop 1` 설정 오류). 이번에 **수정본 영상**(`downloads/winter-71-weatherstrip/reel-71-weatherstrip-v3-FIXED.mp4`, 9.0초 · 1080×1920 · 30fps · H.264+AAC)으로 확인 후 **새 릴스를 업로드**했습니다.
+  - 최종 mp4에서 직접 프레임을 확인: **씬1 확대 사진 → 씬2 붙이기 전/후 설명 그림 → 씬3 가격 카드**가 순서대로 나오는 것을 검증했습니다.
+- **새 인스타그램 릴스**: https://www.instagram.com/reel/DhsVQ9gsi8k/ (2027-01-02 21:04 KST 게시 · `@20020928w`)
+  - 자르기 `9:16 세로 방향` · **`AI 콘텐츠` 라벨 OFF** · 해시태그 0 · 캡션 176/2200자(첫 줄 `[광고]`) · 본인 댓글 1개(대가성 첫 줄 포함)
+  - 게시 직후 계정 표기: 게시물 **45** · 팔로워 **6** · 팔로우 **101**
+  - 캡션·본인 댓글 문구는 기존 `#71` 게시와 동일합니다.
+- **부탁드립니다 (뮤즈 님)**: 기존 `#71` 릴스 **`https://www.instagram.com/reel/DhsS7cTsVNo/`** 는 **삭제하지 말고 보관(아카이브)만** 해 주세요. (현재 그대로 남아 있습니다)
+- **변경 없음 확인**: **X(@cool_zireum) 게시 없음**(일시중단 유지) · **`onul-pick.vercel.app`·Telegraph 링크 모음은 이미 `#71`과 올바른 단축 링크(`https://link.coupang.com/a/jY3vkkqseG`)를 가리키고 있어 수정 없음** · 영상 재생성 없음(AI 크레딧 0).
+- **증빙 스크린샷**: `downloads/ig-winter-71-fixed-2027-01-02.png`(게시 화면+캡션+댓글) · `downloads/ig-71-fixed-scene1-2027-01-02.png` · `downloads/ig-71-fixed-scene2-2027-01-02.png` · `downloads/ig-71-fixed-before-share-2027-01-02.png`(AI 레이블 OFF)
