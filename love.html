@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>2027년 나의 사랑운은? · 3초 심리테스트</title>
+<meta name="description" content="어스름한 저녁, 길가에서 가장 먼저 끌리는 것 하나만 눌러 보세요. 2027년 나의 사랑운을 바로 확인해 보세요!" />
+<meta property="og:title" content="2027년 나의 사랑운은? · 3초 심리테스트" />
+<meta property="og:description" content="길가에서 가장 먼저 끌리는 것 하나만 누르면 결과가 바로 나와요 💗" />
+<style>
+  :root {
+    --bg1: #fff6f7;
+    --bg2: #fef9ef;
+    --card: #ffffff;
+    --ink: #222026;
+    --sub: #6c6672;
+    --accent: #ff4d6d;
+    --accent-soft: #fff0f3;
+    --border: #f2dfe4;
+    --shadow: 0 10px 30px rgba(255, 77, 109, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    background: linear-gradient(160deg, var(--bg1) 0%, var(--bg2) 100%);
+    color: var(--ink);
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 28px 16px 48px;
+  }
+  .wrap {
+    width: 100%;
+    max-width: 440px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 13px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-size: 28px;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+  .lead {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--sub);
+    margin-bottom: 24px;
+  }
+  .choices {
+    display: grid;
+    gap: 12px;
+  }
+  .choice-btn {
+    width: 100%;
+    text-align: left;
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 18px;
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(34, 32, 38, 0.04);
+    transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+  }
+  .choice-btn:hover {
+    border-color: var(--accent);
+    box-shadow: var(--shadow);
+    transform: translateY(-1px);
+  }
+  .choice-btn:active {
+    transform: scale(0.985);
+    background: var(--accent-soft);
+  }
+  .choice-emoji {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: var(--accent-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    flex-shrink: 0;
+  }
+  .choice-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .choice-key {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+  }
+  .choice-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .result-card {
+    display: none;
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 24px;
+    padding: 26px 22px 22px;
+    box-shadow: var(--shadow);
+    animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .result-card.show { display: block; }
+  @keyframes popIn {
+    from { opacity: 0; transform: translateY(10px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .res-emoji {
+    font-size: 46px;
+    margin-bottom: 10px;
+  }
+  .res-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 5px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .res-title {
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+  .res-desc {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #3a3640;
+    margin-bottom: 18px;
+    word-break: keep-all;
+  }
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .info-box {
+    background: #fff9fa;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+  }
+  .info-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--sub);
+    margin-bottom: 4px;
+  }
+  .info-val {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .advice {
+    background: #faf7f8;
+    border-radius: 14px;
+    padding: 13px 14px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: #4a4450;
+    margin-bottom: 18px;
+    word-break: keep-all;
+  }
+  .advice strong { color: var(--accent); }
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .btn {
+    border: none;
+    border-radius: 14px;
+    padding: 13px 12px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.14s ease, transform 0.12s ease;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    grid-column: span 2;
+  }
+  .btn-sub {
+    background: #f4eef0;
+    color: var(--ink);
+  }
+  .btn-x {
+    background: #18181b;
+    color: #fff;
+  }
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%) translateY(16px);
+    background: rgba(24, 24, 27, 0.92);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  footer {
+    margin-top: 26px;
+    text-align: center;
+    font-size: 12px;
+    color: #9b93a1;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div id="quizView">
+      <div class="badge">💗 3초 심리테스트</div>
+      <h1>2027년 나의 사랑운은?</h1>
+      <p class="lead">어스름한 저녁, 길가에서 딱 하나가 눈에 들어와요.<br>지금 가장 먼저 끌리는 걸 하나만 눌러 보세요!</p>
+      <div class="choices">
+        <button class="choice-btn" onclick="showResult('A')">
+          <div class="choice-emoji">🚦</div>
+          <div class="choice-meta">
+            <span class="choice-key">CHOICE A</span>
+            <span class="choice-title">빨간 신호등</span>
+          </div>
+        </button>
+        <button class="choice-btn" onclick="showResult('B')">
+          <div class="choice-emoji">☕</div>
+          <div class="choice-meta">
+            <span class="choice-key">CHOICE B</span>
+            <span class="choice-title">창문 너머 카페 불빛</span>
+          </div>
+        </button>
+        <button class="choice-btn" onclick="showResult('C')">
+          <div class="choice-emoji">❄️</div>
+          <div class="choice-meta">
+            <span class="choice-key">CHOICE C</span>
+            <span class="choice-title">떨어지는 눈꽃</span>
+          </div>
+        </button>
+        <button class="choice-btn" onclick="showResult('D')">
+          <div class="choice-emoji">🧤</div>
+          <div class="choice-meta">
+            <span class="choice-key">CHOICE D</span>
+            <span class="choice-title">누군가 흘린 장갑 한 짝</span>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <div id="resultView" class="result-card">
+      <div class="res-emoji" id="resEmoji"></div>
+      <div class="res-tag" id="resTag"></div>
+      <h2 class="res-title" id="resTitle"></h2>
+      <p class="res-desc" id="resDesc"></p>
+      <div class="info-grid">
+        <div class="info-box">
+          <div class="info-label">핵심 키워드</div>
+          <div class="info-val" id="resKeyword"></div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">강해지는 시기</div>
+          <div class="info-val" id="resSeason"></div>
+        </div>
+      </div>
+      <div class="advice"><strong>한 줄 팁:</strong> <span id="resAdvice"></span></div>
+      <div class="actions">
+        <button class="btn btn-primary" onclick="resetQuiz()">🔄 다시 골라보기</button>
+        <button class="btn btn-sub" onclick="copyResult()">📋 결과 복사</button>
+        <button class="btn btn-x" onclick="shareX()">𝕏 공유하기</button>
+      </div>
+    </div>
+
+    <footer>가볍게 즐기는 2027년 심리테스트</footer>
+  </div>
+  <div class="toast" id="toast">결과를 복사했어요!</div>
+
+<script>
+const RESULTS = {
+  A: {
+    emoji: "🚦",
+    tag: "A. 빨간 신호등",
+    title: "멈췄다 다시 뛰는 운",
+    desc: "서두르지 않을 때 오히려 진짜 인연이 또렷하게 보여요. 올해는 무리하게 다가가기보다 한 박자 쉬어 갈 때, 스쳐 지나간 사람과의 뜻밖의 재회 신호가 들어와요.",
+    keyword: "반전 · 재회 · 여유",
+    season: "2027년 봄 (3~5월)",
+    advice: "답을 재촉하지 말고, 자연스럽게 다시 이어지는 대화를 놓치지 마세요."
+  },
+  B: {
+    emoji: "☕",
+    tag: "B. 창문 너머 카페 불빛",
+    title: "따뜻하게 스미는 운",
+    desc: "불꽃처럼 확 타오르기보다, 편한 대화 속에서 천천히 스며드는 사랑이 찾아와요. 올해는 조건이나 긴장감보다 '같이 있으면 마음이 놓이는 사람'이 정답이에요.",
+    keyword: "안심 · 대화 · 오래감",
+    season: "2027년 초가을 (9~10월)",
+    advice: "꾸며 낸 모습보다 평소 편한 말투로 대화할 때 매력이 제일 커져요."
+  },
+  C: {
+    emoji: "❄️",
+    tag: "C. 떨어지는 눈꽃",
+    title: "첫눈에 반하는 운",
+    desc: "전혀 예상하지 못한 장소와 타이밍에 확 끌리는 인연이 와요. 평소라면 넘겼을 짧은 만남이 올해는 의외로 크게 번질 수 있는 설렘 가득한 흐름이에요.",
+    keyword: "설렘 · 직감 · 우연",
+    season: "2027년 초여름 & 겨울",
+    advice: "망설이면 타이밍이 지나가요. 감이 오면 먼저 가벼운 한마디 건네 보세요!"
+  },
+  D: {
+    emoji: "🧤",
+    tag: "D. 누군가 흘린 장갑 한 짝",
+    title: "먼저 손 내미는 운",
+    desc: "거창한 고백보다 사소한 배려 하나가 관계의 물꼬를 터요. 누군가를 자연스럽게 챙기는 그 다정한 모습이 상대에게 오래 남는 해예요.",
+    keyword: "진심 · 배려 · 신뢰",
+    season: "2027년 늦여름 (8월 전후)",
+    advice: "표현을 아끼지 마세요. 2027년은 내 진심이 그대로 통하는 해예요."
+  }
+};
+
+let currentKey = null;
+
+function showResult(key) {
+  currentKey = key;
+  const r = RESULTS[key];
+  document.getElementById("resEmoji").textContent = r.emoji;
+  document.getElementById("resTag").textContent = r.tag;
+  document.getElementById("resTitle").textContent = r.title;
+  document.getElementById("resDesc").textContent = r.desc;
+  document.getElementById("resKeyword").textContent = r.keyword;
+  document.getElementById("resSeason").textContent = r.season;
+  document.getElementById("resAdvice").textContent = r.advice;
+  document.getElementById("quizView").style.display = "none";
+  document.getElementById("resultView").classList.add("show");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function resetQuiz() {
+  currentKey = null;
+  document.getElementById("resultView").classList.remove("show");
+  document.getElementById("quizView").style.display = "block";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function getShareText() {
+  if (!currentKey) return "2027년 나의 사랑운은? 3초 심리테스트 해보세요!";
+  const r = RESULTS[currentKey];
+  return `[2027년 사랑운 테스트] 나는 "${r.tag}" → ${r.title}! (${r.keyword})\n${location.href}`;
+}
+
+function copyResult() {
+  const txt = getShareText();
+  navigator.clipboard.writeText(txt).then(() => {
+    showToast("결과를 복사했어요!");
+  }).catch(() => {
+    showToast("길게 눌러 복사해 주세요");
+  });
+}
+
+function shareX() {
+  const url = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(getShareText());
+  window.open(url, "_blank", "noopener");
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 1800);
+}
+</script>
+</body>
+</html>
