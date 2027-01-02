@@ -33,7 +33,7 @@
   .wrap {
     max-width: 540px;
     margin: 0 auto;
-    padding: 14px 12px calc(36px + env(safe-area-inset-bottom));
+    padding: 14px 12px calc(76px + env(safe-area-inset-bottom));
   }
   .hero {
     background: var(--card);
@@ -130,6 +130,92 @@
     background: var(--accent); color: var(--accent-ink); border-color: var(--accent);
   }
   .chip.active .cnt { color: #cfd3dc; }
+
+  .recent { margin: 2px 0 14px; }
+  .recent-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin: 2px 2px 8px;
+  }
+  .recent-head h2 {
+    margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.2px;
+  }
+  .recent-head span {
+    font-size: 11px; color: var(--muted); font-weight: 600;
+  }
+  .recent-row {
+    display: flex; gap: 8px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    padding: 2px 2px 8px;
+    margin: 0 -2px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .recent-row::-webkit-scrollbar { display: none; }
+  .recent-card {
+    flex: 0 0 calc((100% - 16px) / 3.18);
+    min-width: 112px;
+    max-width: 150px;
+    scroll-snap-align: start;
+    display: flex; flex-direction: column;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 7px 7px 9px;
+    text-decoration: none; color: inherit;
+    box-shadow: 0 2px 8px rgba(0,0,0,.04);
+    transition: transform .08s ease;
+  }
+  .recent-card:active { transform: scale(0.97); }
+  .recent-thumb {
+    position: relative;
+    width: 100%; aspect-ratio: 1 / 1;
+    border-radius: 10px; overflow: hidden; background: #fff;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 6px;
+  }
+  .recent-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .recent-title {
+    font-size: 11.5px; font-weight: 800; line-height: 1.3;
+    letter-spacing: -0.2px;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    overflow: hidden; word-break: keep-all;
+    margin-bottom: 4px;
+  }
+  .recent-price {
+    margin-top: auto;
+    display: inline-block; align-self: flex-start;
+    font-size: 9.5px; font-weight: 700; line-height: 1.1;
+    padding: 3px 5px; border-radius: 6px;
+    background: #ffe9ea; color: var(--red);
+    white-space: nowrap;
+  }
+
+  .top-btn {
+    position: fixed;
+    right: max(14px, calc((100vw - 540px) / 2 + 14px));
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    z-index: 30;
+    display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+    width: 48px; height: 48px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: rgba(255,255,255,.94);
+    color: var(--ink);
+    box-shadow: 0 4px 14px rgba(0,0,0,.14);
+    font-size: 10px; font-weight: 800; line-height: 1.15;
+    font-family: inherit;
+    cursor: pointer;
+    opacity: 0; pointer-events: none;
+    transform: translateY(8px);
+    transition: opacity .18s ease, transform .18s ease;
+    padding: 0;
+  }
+  .top-btn.show {
+    opacity: 1; pointer-events: auto;
+    transform: translateY(0);
+  }
+  .top-btn:active { transform: scale(0.95); }
 
   .picks { margin: 4px 0 16px; }
   .picks-title {
@@ -253,21 +339,29 @@
     <div class="search-sticky">
       <div class="search-box">
         <span aria-hidden="true" style="font-size:15px;opacity:.6">🔍</span>
-        <input id="q" type="search" placeholder="상품명 or 상품 번호 검색하기 (예: 68, 에어팟)" autocomplete="off">
+        <input id="q" type="search" placeholder="상품명 or 상품 번호 검색하기 (예: 70, 에어팟)" autocomplete="off">
         <button id="clearBtn" class="clear-btn" type="button" aria-label="지우기">×</button>
       </div>
     </div>
 
-    <div class="chips" id="chips">
-        <button class="chip active" data-cat="all">전체 <span class="cnt">70</span></button>
-        <button class="chip" data-cat="apple">디지털·가전 <span class="cnt">20</span></button>
-        <button class="chip" data-cat="monitor">모니터·PC <span class="cnt">15</span></button>
-        <button class="chip" data-cat="living">생활용품 <span class="cnt">10</span></button>
-        <button class="chip" data-cat="food">식품 <span class="cnt">8</span></button>
-        <button class="chip" data-cat="beauty">뷰티·건강 <span class="cnt">4</span></button>
-        <button class="chip" data-cat="cartool">자동차·공구 <span class="cnt">10</span></button>
-        <button class="chip" data-cat="winter">겨울용품 <span class="cnt">3</span></button>
-    </div>
+    <section class="recent" id="recent">
+      <div class="recent-head">
+        <h2>🆕 최근 올린 상품</h2>
+        <span>옆으로 밀기 →</span>
+      </div>
+      <div class="recent-row">
+        <a class="recent-card" href="https://link.coupang.com/a/jYGmu0YM2K" target="_blank" rel="noopener" data-num="70"><div class="recent-thumb"><span class="pick-no">#70</span><img src="thumbs/p70.jpg" alt="애플 애플펜슬 USB-C 화이트" loading="lazy"></div><div class="recent-title">애플 애플펜슬 USB-C 화이트</div><div class="recent-price">약 111,660원</div></a>
+        <a class="recent-card" href="https://link.coupang.com/a/jYgsdrBVGS" target="_blank" rel="noopener" data-num="69"><div class="recent-thumb"><span class="pick-no">#69</span><img src="thumbs/p69.jpg" alt="애플 MagSafe 충전기 1m 화이트" loading="lazy"></div><div class="recent-title">애플 MagSafe 충전기 1m 화이트</div><div class="recent-price">약 49,410원</div></a>
+        <a class="recent-card" href="https://link.coupang.com/a/jXtpl0WK5c" target="_blank" rel="noopener" data-num="68"><div class="recent-thumb"><span class="pick-no">#68</span><img src="thumbs/p68.jpg" alt="애플 에어팟 프로 3 USB-C 화이트" loading="lazy"></div><div class="recent-title">애플 에어팟 프로 3 USB-C 화이트</div><div class="recent-price">약 309,000원</div></a>
+        <a class="recent-card" href="https://link.coupang.com/a/jXrz5CE5pk" target="_blank" rel="noopener" data-num="67"><div class="recent-thumb"><span class="pick-no">#67</span><img src="thumbs/p67.jpg" alt="애플 맥북 에어 13 M5 16GB 512GB 스타라이트" loading="lazy"></div><div class="recent-title">애플 맥북 에어 13 M5 16GB 512GB 스타라이트</div><div class="recent-price">약 1,996,850원</div></a>
+        <a class="recent-card" href="https://link.coupang.com/a/jW2ckna6y4" target="_blank" rel="noopener" data-num="66"><div class="recent-thumb"><span class="pick-no">#66</span><img src="thumbs/p66.jpg" alt="애플 정품 애플워치 알파인 루프 49mm" loading="lazy"></div><div class="recent-title">애플 정품 애플워치 알파인 루프 49mm</div><div class="recent-price">약 116,000원</div></a>
+        <a class="recent-card" href="https://link.coupang.com/a/jWCFDVlmHA" target="_blank" rel="noopener" data-num="65"><div class="recent-thumb"><span class="pick-no">#65</span><img src="thumbs/p65.jpg" alt="애플 에어태그 2세대 4개" loading="lazy"></div><div class="recent-title">애플 에어태그 2세대 4개</div><div class="recent-price">개당 약 37,428원</div></a>
+        <a class="recent-card" href="https://link.coupang.com/a/jVCD3XfArY" target="_blank" rel="noopener" data-num="64"><div class="recent-thumb"><span class="pick-no">#64</span><img src="thumbs/p64.jpg" alt="애플 정품 스포츠 밴드 46mm" loading="lazy"></div><div class="recent-title">애플 정품 스포츠 밴드 46mm</div><div class="recent-price">약 60,000원</div></a>
+        <a class="recent-card" href="https://link.coupang.com/a/jVwg9aXOy4" target="_blank" rel="noopener" data-num="63"><div class="recent-thumb"><span class="pick-no">#63</span><img src="thumbs/p63.jpg" alt="애플워치 SE3 40mm GPS" loading="lazy"></div><div class="recent-title">애플워치 SE3 40mm GPS</div><div class="recent-price">약 317,800원</div></a>
+        <a class="recent-card" href="https://link.coupang.com/a/jVmtv9v8pM" target="_blank" rel="noopener" data-num="62"><div class="recent-thumb"><span class="pick-no">#62</span><img src="thumbs/p62.jpg" alt="애플 정품 20W USB-C 어댑터" loading="lazy"></div><div class="recent-title">애플 정품 20W USB-C 어댑터</div><div class="recent-price">약 20,920원</div></a>
+        <a class="recent-card" href="https://link.coupang.com/a/jUWRr2eCWq" target="_blank" rel="noopener" data-num="61"><div class="recent-thumb"><span class="pick-no">#61</span><img src="thumbs/p61.jpg" alt="애플 iPhone 17e 자급제 256GB" loading="lazy"></div><div class="recent-title">애플 iPhone 17e 자급제 256GB</div><div class="recent-price">약 1,092,500원</div></a>
+      </div>
+    </section>
 
     <section class="picks" id="picks">
       <div class="picks-title">🔥 오늘의 픽</div>
@@ -277,6 +371,17 @@
       <a class="pick-card" href="https://link.coupang.com/a/jBDR6V6dye" target="_blank" rel="noopener" data-num="16" data-q="16 하루온 군인핫팩 160g 30개 하루온 군인핫팩 포켓용 대용량 핫팩 160g, 30개 개당 422원 · 최대 20시간 · 최고 70°c 12,660원 겨울용품"><div class="pick-thumb"><span class="pick-no">#16</span><img src="thumbs/p16.jpg" alt="하루온 군인핫팩 160g 30개" loading="lazy"></div><div class="pick-body"><div class="badges"><span class="badge badge-cat">겨울용품</span><span class="badge badge-price">개당 422원</span></div><div class="pick-title">하루온 군인핫팩 160g 30개</div><div class="pick-meta">12,660원 · 로켓배송</div><div class="pick-sub">최대 20시간 지속</div></div></a>
       </div>
     </section>
+
+    <div class="chips" id="chips">
+        <button class="chip active" data-cat="all">전체 <span class="cnt">70</span></button>
+        <button class="chip" data-cat="winter">겨울용품 <span class="cnt">3</span></button>
+        <button class="chip" data-cat="apple">디지털·가전 <span class="cnt">20</span></button>
+        <button class="chip" data-cat="living">생활용품 <span class="cnt">10</span></button>
+        <button class="chip" data-cat="food">식품 <span class="cnt">8</span></button>
+        <button class="chip" data-cat="monitor">모니터·PC <span class="cnt">15</span></button>
+        <button class="chip" data-cat="beauty">뷰티·건강 <span class="cnt">4</span></button>
+        <button class="chip" data-cat="cartool">자동차·공구 <span class="cnt">10</span></button>
+    </div>
 
     <div class="section-head">
       <h2>영상 속 가성비 템 (<span id="countShown">70</span>)</h2>
@@ -362,27 +467,33 @@
     </div>
   </div>
 
+  <button id="topBtn" class="top-btn" type="button" aria-label="맨위로">▲<br>맨위로</button>
+
 <script>
   const qInput = document.getElementById("q");
   const clearBtn = document.getElementById("clearBtn");
   const chips = Array.from(document.querySelectorAll(".chip"));
   const cards = Array.from(document.querySelectorAll(".card"));
+  const recent = document.getElementById("recent");
   const picks = document.getElementById("picks");
   const empty = document.getElementById("empty");
   const countShown = document.getElementById("countShown");
+  const topBtn = document.getElementById("topBtn");
   let activeCat = "all";
 
   function applyFilter() {
     const raw = (qInput.value || "").trim().toLowerCase();
     clearBtn.style.display = raw ? "inline-block" : "none";
-    const isNum = /^[0-9]+$/.test(raw);
-    const numHit = isNum && cards.some(c => c.dataset.num === raw);
+    const numQuery = raw.replace(/^#/, "");
+    const isNum = /^[0-9]+$/.test(numQuery);
+    const numHit = isNum && cards.some(c => c.dataset.num === numQuery);
     let shown = 0;
     for (const c of cards) {
-      const catOk = activeCat === "all" || c.dataset.cat === activeCat;
+      // 번호 검색 시 선택된 카테고리와 무관하게 전체에서 찾는다.
+      const catOk = (isNum || numHit) ? true : (activeCat === "all" || c.dataset.cat === activeCat);
       let qOk;
       if (!raw) qOk = true;
-      else if (numHit) qOk = c.dataset.num === raw || c.dataset.q.includes(raw) && !isNum;
+      else if (numHit) qOk = c.dataset.num === numQuery;
       else qOk = c.dataset.q.includes(raw);
       const show = catOk && qOk;
       c.classList.toggle("hidden", !show);
@@ -390,7 +501,9 @@
     }
     countShown.textContent = shown;
     empty.style.display = shown === 0 ? "block" : "none";
-    picks.style.display = (activeCat === "all" && !raw) ? "block" : "none";
+    const showTopSections = (activeCat === "all" && !raw);
+    if (recent) recent.style.display = showTopSections ? "block" : "none";
+    picks.style.display = showTopSections ? "block" : "none";
   }
 
   qInput.addEventListener("input", applyFilter);
@@ -407,6 +520,12 @@
       applyFilter();
     });
   }
+  window.addEventListener("scroll", () => {
+    topBtn.classList.toggle("show", window.scrollY > 360);
+  }, { passive: true });
+  topBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
 </script>
 </body>
 </html>
